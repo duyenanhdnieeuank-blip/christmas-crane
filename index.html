@@ -13,9 +13,6 @@
       --snow: #fffdf9;
       --pine: #2f5d46;
       --door-wood: #8f4a3b;
-      --box-red: #b9383c;
-      --box-red-dark: #8e2428;
-      --ribbon-green: #2e6f4e;
       --tag-paper: #fcf8f0;
       --tag-gold: #d9b45a;
       --paper: #fcf8f0;
@@ -44,7 +41,7 @@
       position: relative;
       width: 100%;
       max-width: 720px;
-      min-height: 540px;
+      min-height: 560px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -63,8 +60,9 @@
 
     .door-scene {
       position: relative;
-      width: 240px;
-      height: 360px;
+      width: 248px;
+      height: 376px;
+      padding-top: 22px;
       perspective: 1200px;
       cursor: pointer;
       transition: opacity 0.5s ease, transform 0.6s ease;
@@ -72,8 +70,9 @@
     }
 
     .door-frame {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      width: 100%;
+      height: 100%;
       padding: 12px;
       border-radius: 26px 26px 14px 14px;
       background: var(--pine);
@@ -86,12 +85,13 @@
       height: 100%;
       border-radius: 18px 18px 8px 8px;
       background: #fff6ec;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .door-leaf {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(165deg, #a65c4b, var(--door-wood));
       border-radius: 18px 18px 8px 8px;
       transform-origin: left center;
@@ -119,7 +119,41 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
-    .door-scene.open .door-leaf { transform: rotateY(-108deg); }
+    /* Vòng nguyệt quế treo trước cửa */
+    .wreath {
+      position: absolute;
+      left: 50%;
+      top: 22px;
+      transform: translateX(-50%);
+      width: 158px;
+      height: 158px;
+      transform-origin: 50% 10px;
+      pointer-events: none;
+      z-index: 4;
+      animation: wreathSway 3.8s ease-in-out infinite;
+      transition: opacity 0.45s ease, transform 0.65s ease;
+      filter: drop-shadow(0 10px 14px rgba(18, 42, 30, 0.24));
+    }
+
+    .wreath svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    @keyframes wreathSway {
+      0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+      50% { transform: translateX(-50%) rotate(2.5deg); }
+    }
+
+    .door-scene.open .door-leaf {
+      transform: rotateY(-108deg);
+    }
+
+    .door-scene.open .wreath {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-18px) rotate(-14deg) scale(0.88);
+    }
 
     .door-scene.done {
       opacity: 0;
@@ -128,11 +162,14 @@
       position: absolute;
     }
 
+    /* Hộp quà isometric 3D */
     .gift-wrap {
       position: relative;
       display: none;
-      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      width: 280px;
+      height: 310px;
       cursor: pointer;
       transform: scale(0.35);
       opacity: 0;
@@ -143,66 +180,45 @@
     .gift-wrap.show { display: flex; }
     .gift-wrap.zoomed { transform: scale(1); opacity: 1; }
 
-    .gift-lid {
-      width: 214px;
-      height: 46px;
-      background: var(--box-red-dark);
-      border-radius: 12px;
-      position: relative;
-      z-index: 3;
-      box-shadow: 0 8px 18px rgba(142, 36, 40, 0.28);
+    .gift-iso-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 20px 30px rgba(36, 54, 44, 0.22));
+    }
+
+    .gift-lid-group {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transform-origin: 140px 105px;
     }
 
-    .gift-lid::before,
-    .gift-body::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 28px;
-      transform: translateX(-50%);
-      background: var(--ribbon-green);
+    .gift-base-group {
+      transition: transform 0.65s ease 0.12s, opacity 0.5s ease 0.12s;
+      transform-origin: 140px 210px;
     }
 
-    .bow {
-      position: absolute;
-      left: 50%;
-      top: -22px;
-      transform: translateX(-50%);
-      width: 84px;
-      height: 30px;
-      display: flex;
-      justify-content: space-between;
+    .gift-wrap.opened .gift-lid-group {
+      transform: translateY(-95px) rotate(-10deg);
+      opacity: 0;
     }
 
-    .bow span {
-      width: 38px;
-      height: 26px;
-      border: 5px solid var(--ribbon-green);
-      border-radius: 50%;
+    .gift-wrap.opened .gift-base-group {
+      transform: translateY(110px) scale(0.88);
+      opacity: 0;
     }
 
-    .gift-body {
-      width: 196px;
-      height: 152px;
-      margin-top: -4px;
-      background: var(--box-red);
-      border-radius: 0 0 18px 18px;
-      position: relative;
-      box-shadow: 0 18px 36px rgba(142, 36, 40, 0.28);
-      transition: transform 0.65s ease 0.15s, opacity 0.55s ease 0.15s;
-    }
-
-    /* Tag tên người nhận treo trên ruy-băng */
     .gift-tag {
       position: absolute;
-      right: -36px;
-      top: 26px;
+      right: -18px;
+      top: 158px;
       transform-origin: 18px -18px;
       z-index: 6;
       animation: tagSwing 2.8s ease-in-out infinite;
+      transition: opacity 0.35s ease;
+    }
+
+    .gift-wrap.opened .gift-tag {
+      opacity: 0;
     }
 
     .gift-tag-string {
@@ -245,7 +261,7 @@
       display: block;
       font-size: 11px;
       font-weight: 700;
-      color: var(--box-red);
+      color: #b9383c;
       line-height: 1;
       margin-bottom: 2px;
     }
@@ -263,17 +279,6 @@
       50% { transform: rotate(-4deg); }
     }
 
-    .gift-wrap.opened .gift-lid {
-      transform: translateY(-90px) rotate(-14deg);
-      opacity: 0;
-    }
-
-    .gift-wrap.opened .gift-body {
-      transform: translateY(115px) scale(0.86);
-      opacity: 0;
-      pointer-events: none;
-    }
-
     .cranes-sky {
       position: fixed;
       inset: 0;
@@ -285,8 +290,8 @@
       position: fixed;
       left: 50%;
       top: 62%;
-      width: 86px;
-      height: 76px;
+      width: 108px;
+      height: 92px;
       padding: 0;
       border: 0;
       background: transparent;
@@ -299,7 +304,7 @@
         top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
         transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.5s ease;
-      filter: drop-shadow(0 10px 18px rgba(36, 54, 44, 0.18));
+      filter: drop-shadow(0 10px 16px rgba(24, 34, 29, 0.2));
     }
 
     .crane-btn.flying {
@@ -313,8 +318,8 @@
     .crane-btn.opened::after {
       content: "✓";
       position: absolute;
-      right: 4px;
-      top: -2px;
+      right: 6px;
+      top: 0;
       width: 22px;
       height: 22px;
       border-radius: 50%;
@@ -366,7 +371,7 @@
     .note-tag {
       font-size: 13px;
       font-weight: 700;
-      color: var(--box-red);
+      color: #b9383c;
       margin-bottom: 8px;
     }
 
@@ -410,7 +415,7 @@
     }
 
     .ctrl-btn.primary {
-      background: var(--box-red);
+      background: #b9383c;
       color: #fff;
       border-color: transparent;
     }
@@ -423,20 +428,101 @@
     <div class="door-scene" id="doorScene" role="button" tabindex="0" aria-label="Mở cửa">
       <div class="door-frame">
         <div class="door-inner">
-          <div class="door-leaf"><div class="knob"></div></div>
+          <div class="door-leaf">
+            <div class="wreath" aria-hidden="true">
+              <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dây treo trên đỉnh -->
+                <path d="M110 2 L110 24" stroke="#d93238" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Vòng lá xanh bo sóng mềm kiểu màu nước -->
+                <circle cx="110" cy="122" r="74" stroke="#188055" stroke-width="34" stroke-dasharray="13 7" stroke-linecap="round"/>
+                <circle cx="110" cy="122" r="72" stroke="#239b68" stroke-width="24" stroke-dasharray="15 8" stroke-linecap="round" opacity="0.88"/>
+
+                <!-- Dải sọc đỏ - trắng quấn vòng nguyệt quế -->
+                <g stroke-linecap="round">
+                  <path d="M158 58 L178 76 L166 90 L146 72 Z" fill="#e6353a"/>
+                  <path d="M164 64 L172 71 M154 74 L162 81" stroke="#fff9f2" stroke-width="5"/>
+
+                  <path d="M188 124 L198 152 L176 160 L166 132 Z" fill="#e6353a"/>
+                  <path d="M191 134 L173 141 M195 145 L177 152" stroke="#fff9f2" stroke-width="5"/>
+
+                  <path d="M138 188 L112 198 L104 176 L130 166 Z" fill="#e6353a"/>
+                  <path d="M128 191 L120 173 M117 195 L109 177" stroke="#fff9f2" stroke-width="5"/>
+
+                  <path d="M40 144 L62 126 L76 144 L54 162 Z" fill="#e6353a"/>
+                  <path d="M48 139 L61 155 M56 132 L69 148" stroke="#fff9f2" stroke-width="5"/>
+
+                  <path d="M58 76 L80 58 L94 74 L72 92 Z" fill="#e6353a"/>
+                  <path d="M66 70 L80 86 M74 64 L88 80" stroke="#fff9f2" stroke-width="5"/>
+                </g>
+
+                <!-- Quả châu đỏ, chấm vàng, ngôi sao trắng & kẹo gậy -->
+                <circle cx="64" cy="112" r="9.5" fill="#e6353a"/>
+                <circle cx="152" cy="176" r="9.5" fill="#e6353a"/>
+                <circle cx="174" cy="108" r="7.5" fill="#f3c637"/>
+                <circle cx="76" cy="172" r="7" fill="#f3c637"/>
+                <circle cx="136" cy="54" r="6" fill="#f3c637"/>
+
+                <path d="M50 132 L52.5 137.5 L58.5 138 L54 142 L55.3 148 L50 144.8 L44.7 148 L46 142 L41.5 138 L47.5 137.5 Z" fill="#fffdf9"/>
+                <path d="M174 134 L176 138.5 L181 139 L177.2 142.3 L178.4 147.2 L174 144.5 L169.6 147.2 L170.8 142.3 L167 139 L172 138.5 Z" fill="#fffdf9"/>
+
+                <!-- Kẹo gậy nhỏ -->
+                <path d="M156 112 L144 126 A6 6 0 0 1 135 118 L142 110" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M154 114 L146 124" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
+                <path d="M88 158 L100 146 A6 6 0 0 1 108 154 L100 162" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M90 156 L98 148" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
+
+                <!-- Nơ đỏ lớn trên đỉnh vòng nguyệt quế -->
+                <g>
+                  <path d="M110 56 L72 114 L94 118 L110 74 Z" fill="#c7222b"/>
+                  <path d="M110 56 L148 114 L126 118 L110 74 Z" fill="#b01b23"/>
+                  <path d="M106 54 C74 22 36 32 48 64 C56 84 86 74 106 60 Z" fill="#e6353a"/>
+                  <path d="M114 54 C146 22 184 32 172 64 C164 84 134 74 114 60 Z" fill="#d32730"/>
+                  <rect x="99" y="46" width="22" height="22" rx="7" fill="#f03f46"/>
+                </g>
+              </svg>
+            </div>
+            <div class="knob"></div>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Mở hộp quà">
-      <div class="gift-lid"><div class="bow"><span></span><span></span></div></div>
-      <div class="gift-body">
-        <div class="gift-tag" aria-hidden="true">
-          <div class="gift-tag-string"></div>
-          <div class="gift-tag-card">
-            <span class="gift-tag-label">to:</span>
-            <span class="gift-tag-name">Tăng Hoàng Khải</span>
-          </div>
+      <svg class="gift-iso-svg" viewBox="0 0 280 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="gift-base-group">
+          <polygon points="48,144 140,192 140,282 48,234" fill="#c92d34" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="140,192 232,144 232,234 140,282" fill="#9e1e26" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="82,162 106,174 106,264 82,252" fill="#2e6f4e"/>
+          <polygon points="82,162 92,167 92,257 82,252" fill="#1e4d35" opacity="0.55"/>
+          <polygon points="174,174 198,162 198,252 174,264" fill="#245c40"/>
+          <polygon points="188,167 198,162 198,252 188,257" fill="#163b28" opacity="0.45"/>
+          <polygon points="48,144 140,192 232,144 232,158 140,206 48,158" fill="#591217" opacity="0.35"/>
+        </g>
+
+        <g class="gift-lid-group">
+          <polygon points="140,56 248,112 140,168 32,112" fill="#de3b42" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="32,112 140,168 140,194 32,138" fill="#bd272e" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="140,168 248,112 248,138 140,194" fill="#8f1a22" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="72,91 96,79 204,135 180,147" fill="#3a845e"/>
+          <polygon points="184,79 208,91 100,147 76,135" fill="#2b6b4b"/>
+          <polygon points="74,134 100,147 100,173 74,160" fill="#2e6f4e"/>
+          <polygon points="180,147 206,134 206,160 180,173" fill="#205239"/>
+          <path d="M134,110 C100,56 54,54 58,86 C62,112 104,118 134,114 Z" fill="#3b855f" stroke="#4d1418" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M134,112 C104,88 74,88 74,104 C96,112 118,114 134,113 Z" fill="#88c7a5"/>
+          <path d="M146,110 C180,56 226,54 222,86 C218,112 176,118 146,114 Z" fill="#2a6848" stroke="#4d1418" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M146,112 C176,88 206,88 206,104 C184,112 162,114 146,113 Z" fill="#63ab84"/>
+          <polygon points="140,94 163,106 140,118 117,106" fill="#66b38b" stroke="#4d1418" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="117,106 140,118 140,138 117,126" fill="#337553" stroke="#4d1418" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="140,118 163,106 163,126 140,138" fill="#1f4e37" stroke="#4d1418" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+      </svg>
+
+      <div class="gift-tag" aria-hidden="true">
+        <div class="gift-tag-string"></div>
+        <div class="gift-tag-card">
+          <span class="gift-tag-label">to:</span>
+          <span class="gift-tag-name">Tăng Hoàng Khải</span>
         </div>
       </div>
     </div>
@@ -482,11 +568,11 @@
     ];
 
     const palette = [
-      { name: "Đỏ",         fill: "#d6454b", stroke: "#7a1f24", accent: "#f4b6b8" },
-      { name: "Xanh lá",    fill: "#4a8f6a", stroke: "#224a35", accent: "#bfe3cf" },
-      { name: "Trắng",      fill: "#fffdf8", stroke: "#6c7a72", accent: "#d9b45a" },
-      { name: "Xanh dương", fill: "#6ea8d6", stroke: "#2c5475", accent: "#cfe6f7" },
-      { name: "Vàng",       fill: "#f0c45a", stroke: "#876318", accent: "#fff1c2" }
+      { name: "Đỏ",         light: "#f27d82", mid: "#d6454b", dark: "#9e292e" },
+      { name: "Xanh lá",    light: "#7fc29d", mid: "#4a8f6a", dark: "#2e6346" },
+      { name: "Trắng",      light: "#ffffff", mid: "#f5efe4", dark: "#d9cfc0" },
+      { name: "Xanh dương", light: "#9ec9ea", mid: "#6ea8d6", dark: "#467aa6" },
+      { name: "Vàng",       light: "#fae096", mid: "#f0c45a", dark: "#c7962b" }
     ];
 
     const doorScene = document.getElementById("doorScene");
@@ -518,7 +604,16 @@
     }
 
     function craneSvg(color) {
-      return `<svg viewBox="0 0 100 86" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 46 L38 38 L56 12 L52 40 L92 34 L62 56 L70 76 L44 60 L20 68 L30 50 Z" fill="${color.fill}" stroke="${color.stroke}" stroke-width="2.6" stroke-linejoin="round"/><path d="M38 38 L52 40 L62 56" stroke="${color.accent}" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+      return `
+        <svg viewBox="0 0 130 105" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#181c1a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+          <polygon points="44,58 24,10 56,52" fill="${color.light}" />
+          <polygon points="56,52 122,22 86,68" fill="${color.light}" />
+          <polygon points="86,68 124,42 108,74 102,64" fill="${color.mid}" />
+          <polygon points="10,88 56,52 86,68 62,84" fill="${color.mid}" />
+          <polygon points="44,58 72,50 86,68 62,76" fill="${color.dark}" />
+          <polygon points="62,84 86,68 96,90 74,88" fill="${color.dark}" />
+        </svg>
+      `;
     }
 
     function buildCranes(colors = pickShuffledColors()) {
