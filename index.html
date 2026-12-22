@@ -185,8 +185,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 290px;
-      height: 330px;
+      width: 310px;
+      height: 360px;
       cursor: pointer;
       transform: scale(0.35);
       opacity: 0;
@@ -201,17 +201,17 @@
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 20px 30px rgba(36, 54, 44, 0.24));
+      filter: drop-shadow(0 18px 26px rgba(36, 54, 44, 0.16));
     }
 
     .gift-lid-group {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      transform-origin: 145px 96px;
+      transform-origin: 150px 132px;
     }
 
     .gift-base-group {
       transition: transform 0.65s ease 0.12s, opacity 0.5s ease 0.12s;
-      transform-origin: 145px 225px;
+      transform-origin: 150px 245px;
     }
 
     .gift-wrap.opened .gift-lid-group {
@@ -226,14 +226,14 @@
 
     .gift-tag {
       position: absolute;
-      right: -8px;
-      top: 138px;
-      width: 112px;
-      transform-origin: 54px 6px;
+      right: 4px;
+      top: 178px;
+      width: 120px;
+      transform-origin: 58px 8px;
       z-index: 6;
       animation: tagSwing 2.9s ease-in-out infinite;
       transition: opacity 0.35s ease;
-      filter: drop-shadow(0 10px 14px rgba(24, 36, 30, 0.24));
+      filter: drop-shadow(0 10px 14px rgba(24, 36, 30, 0.2));
     }
 
     .gift-wrap.opened .gift-tag { opacity: 0; }
@@ -257,7 +257,7 @@
 
     .gift-tag-label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #6e7772;
       line-height: 1.1;
@@ -266,7 +266,7 @@
 
     .gift-tag-name {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #222b26;
       line-height: 1.25;
@@ -274,8 +274,8 @@
     }
 
     @keyframes tagSwing {
-      0%, 100% { transform: rotate(6deg); }
-      50% { transform: rotate(-4deg); }
+      0%, 100% { transform: rotate(5deg); }
+      50% { transform: rotate(-3deg); }
     }
 
     .cranes-sky {
@@ -355,17 +355,21 @@
       place-items: center;
     }
 
+    /* Texture tờ giấy ấm mịn kiểu thư trước */
     .paper-sheet {
       position: relative;
       width: 100%;
       min-height: 292px;
-      padding: 32px 28px 30px;
-      border-radius: 16px;
-      background-color: var(--sheet-tint, #fcf9f2);
-      border: 1.5px solid rgba(47, 93, 70, 0.22);
+      padding: 34px 30px 30px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(244, 236, 222, 0.42)),
+        var(--sheet-tint, #fcf9f2);
+      border: 1.5px solid rgba(114, 92, 68, 0.24);
       box-shadow:
-        0 24px 52px rgba(20, 34, 27, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        0 26px 56px rgba(20, 34, 27, 0.26),
+        0 2px 0 rgba(255, 255, 255, 0.9) inset,
+        0 -10px 24px rgba(145, 118, 86, 0.1) inset;
       overflow: hidden;
       cursor: default;
       transform-origin: center center;
@@ -381,6 +385,15 @@
         opacity 0.3s ease;
     }
 
+    .paper-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 12px;
+      border: 1px dashed rgba(110, 92, 72, 0.22);
+      pointer-events: none;
+    }
+
     .unfold-backdrop.expanded .paper-sheet {
       transform: translate(0px, 0px) scale(1, 1) rotateX(0deg) rotateY(0deg) rotate(-0.5deg);
       opacity: 1;
@@ -392,7 +405,8 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.45;
+      opacity: 0.58;
+      mix-blend-mode: multiply;
     }
 
     .paper-folds {
@@ -401,7 +415,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.28;
+      opacity: 0.34;
     }
 
     .paper-content {
@@ -480,10 +494,10 @@
     }
 
     .balloon-banner-svg {
-      width: min(860px, 96vw);
+      width: min(880px, 96vw);
       height: auto;
       overflow: visible;
-      filter: drop-shadow(0 18px 26px rgba(24, 38, 30, 0.2));
+      filter: drop-shadow(0 16px 24px rgba(24, 38, 30, 0.16));
     }
 
     .balloon-letter {
@@ -596,55 +610,61 @@
     </div>
 
     <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Mở hộp quà">
-      <svg class="gift-classic-svg" viewBox="0 0 290 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="gift-classic-svg" viewBox="0 0 300 350" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="boxRedGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c92931"/>
-            <stop offset="55%" stop-color="#8c171f"/>
-            <stop offset="100%" stop-color="#4d090e"/>
+          <linearGradient id="boxRedBody" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0%" stop-color="#b9272b"/>
+            <stop offset="68%" stop-color="#a82125"/>
+            <stop offset="100%" stop-color="#87191d"/>
           </linearGradient>
-          <linearGradient id="lidRedGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e33d45"/>
-            <stop offset="65%" stop-color="#a81d25"/>
-            <stop offset="100%" stop-color="#690e14"/>
+          <linearGradient id="lidRedBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cc3236"/>
+            <stop offset="100%" stop-color="#9e1e22"/>
           </linearGradient>
-          <linearGradient id="bowGreenGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#74c69d"/>
-            <stop offset="50%" stop-color="#2d6a4f"/>
-            <stop offset="100%" stop-color="#153b2b"/>
+          <linearGradient id="bowGreenGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#3c8864"/>
+            <stop offset="55%" stop-color="#2c6b4d"/>
+            <stop offset="100%" stop-color="#1b4632"/>
           </linearGradient>
         </defs>
 
         <g class="gift-base-group">
-          <rect x="42" y="138" width="206" height="164" rx="8" fill="url(#boxRedGrad)"/>
-          <path d="M42 138 L248 138 L248 164 L42 164 Z" fill="#2c0508" opacity="0.48"/>
-          <rect x="128" y="138" width="34" height="164" fill="#255c43"/>
-          <rect x="145" y="138" width="17" height="164" fill="#173d2c" opacity="0.55"/>
-          <path d="M196 138 C218 156 176 174 202 194 C228 214 182 232 206 254 C222 268 202 286 214 298" stroke="#2d6a4f" stroke-width="8" stroke-linecap="round" fill="none"/>
-          <path d="M214 138 C236 158 204 180 228 202 C248 220 218 242 236 264" stroke="#1d4d38" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <path d="M198 136 Q204 156 196 176" stroke="#e6b345" stroke-width="3.2" fill="none"/>
+          <path d="M62 152 C60 152 58 154 58 156 L62 320 C62 325 66 328 71 328 L229 328 C234 328 238 325 238 320 L242 156 C242 154 240 152 238 152 Z" fill="url(#boxRedBody)"/>
+          <path d="M60 156 L240 156 L240 176 L60 176 Z" fill="#6b1115" opacity="0.35"/>
+
+          <path d="M134 152 L166 152 L168 328 L132 328 Z" fill="#2c6b4d"/>
+
+          <path d="M114 148
+                   C96 160 128 174 102 186
+                   C82 196 122 212 94 226
+                   C78 234 118 250 96 266
+                   C84 275 110 290 102 308"
+                stroke="#2c6b4d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </g>
 
         <g class="gift-lid-group">
-          <rect x="30" y="96" width="230" height="46" rx="10" fill="url(#lidRedGrad)"/>
-          <rect x="128" y="96" width="34" height="46" fill="#2d6a4f"/>
-          <g>
-            <path d="M145 96 C92 98 52 72 68 50 C82 32 122 64 145 96 Z" fill="url(#bowGreenGrad)"/>
-            <path d="M145 96 C198 98 238 72 222 50 C208 32 168 64 145 96 Z" fill="url(#bowGreenGrad)"/>
-            <path d="M145 96 C104 72 78 34 106 24 C128 16 142 58 145 96 Z" fill="#40916c"/>
-            <path d="M145 96 C186 72 212 34 184 24 C162 16 148 58 145 96 Z" fill="#52b788"/>
-            <path d="M145 96 C126 52 132 16 145 16 C158 16 164 52 145 96 Z" fill="#74c69d"/>
-            <ellipse cx="145" cy="92" rx="22" ry="14" fill="#1b4332" stroke="#f2c96b" stroke-width="2"/>
-          </g>
+          <!-- Nơ xanh lá uốn lượn mềm mại, không thô -->
+          <path d="M150 128 C126 116 96 64 118 48 C136 35 148 84 150 128 Z" fill="url(#bowGreenGrad)"/>
+          <path d="M150 128 C174 116 208 66 226 84 C242 100 194 124 150 128 Z" fill="url(#bowGreenGrad)"/>
+          <path d="M150 128 C116 132 76 118 76 134 C76 146 116 138 150 128 Z" fill="#245a40"/>
+          <path d="M150 128 C184 132 224 118 224 134 C224 146 184 138 150 128 Z" fill="#245a40"/>
+          <!-- Đuôi nơ rủ nhẹ -->
+          <path d="M144 132 C132 152 124 166 132 178" stroke="#2c6b4d" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M156 132 C170 150 180 164 174 176" stroke="#23573f" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+          <!-- Nút thắt ở giữa -->
+          <rect x="139" y="117" width="22" height="22" rx="8" fill="#3a8461" stroke="#1b4632" stroke-width="2"/>
+
+          <rect x="44" y="122" width="212" height="36" rx="7" fill="url(#lidRedBody)"/>
+          <rect x="134" y="122" width="32" height="36" fill="#2c6b4d"/>
         </g>
       </svg>
 
       <div class="gift-tag" aria-hidden="true">
         <svg class="gift-tag-svg" viewBox="0 0 112 136" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M56 33 C51 20 45 7 56 5 C69 3 68 23 56 33 Z" stroke="#3f4341" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M56 26 L56 42" stroke="#3f4341" stroke-width="4" stroke-linecap="round"/>
-          <path d="M35 34 L77 34 L100 56 L100 124 C100 128.4 96.4 132 92 132 L20 132 C15.6 132 12 128.4 12 124 L12 56 Z" fill="#f7f5f0" stroke="#d8d3c9" stroke-width="1.5"/>
-          <circle cx="56" cy="43" r="5.5" fill="#c7ccd1" stroke="#aeb4b8" stroke-width="1.2"/>
+          <path d="M56 33 C51 20 45 7 56 5 C69 3 68 23 56 33 Z" stroke="#474c49" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M56 26 L56 42" stroke="#474c49" stroke-width="4" stroke-linecap="round"/>
+          <path d="M35 34 L77 34 L100 56 L100 124 C100 128.4 96.4 132 92 132 L20 132 C15.6 132 12 128.4 12 124 L12 56 Z" fill="#f6f4ef" stroke="#d8d3c9" stroke-width="1.5"/>
+          <circle cx="56" cy="43" r="5.5" fill="#b7bdc1" stroke="#9ea4a8" stroke-width="1.2"/>
         </svg>
         <div class="gift-tag-text">
           <span class="gift-tag-label">to:</span>
@@ -657,42 +677,21 @@
   <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
 
   <div class="birthday-banner" id="birthdayBanner" aria-live="polite">
-    <svg class="balloon-banner-svg" id="balloonBannerSvg" viewBox="0 0 920 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="balloon-banner-svg" id="balloonBannerSvg" viewBox="0 0 920 390" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <filter id="balloonPuffRed" x="-25%" y="-25%" width="150%" height="150%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="dilated"/>
-          <feGaussianBlur in="dilated" stdDeviation="6" result="blurred"/>
-          <feSpecularLighting in="blurred" surfaceScale="6" specularConstant="0.85" specularExponent="18" lighting-color="#ffd2d6" result="spec">
-            <fePointLight x="420" y="30" z="190"/>
-          </feSpecularLighting>
-          <feComponentTransfer in="dilated" result="redMask">
-            <feFuncR type="discrete" tableValues="0.83"/>
-            <feFuncG type="discrete" tableValues="0.18"/>
-            <feFuncB type="discrete" tableValues="0.23"/>
-          </feComponentTransfer>
-          <feComposite in="redMask" in2="spec" operator="arithmetic" k1="0" k2="1" k3="0.72" k4="0" result="shaded"/>
-          <feMerge>
-            <feMergeNode in="shaded"/>
-          </feMerge>
+        <filter id="balloonShadowRed" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#7c161c" flood-opacity="0.32"/>
         </filter>
-
-        <filter id="balloonPuffGreen" x="-25%" y="-25%" width="150%" height="150%">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="dilated"/>
-          <feGaussianBlur in="dilated" stdDeviation="6" result="blurred"/>
-          <feSpecularLighting in="blurred" surfaceScale="6" specularConstant="0.85" specularExponent="18" lighting-color="#c8f7de" result="spec">
-            <fePointLight x="420" y="30" z="190"/>
-          </feSpecularLighting>
-          <feComponentTransfer in="dilated" result="greenMask">
-            <feFuncR type="discrete" tableValues="0.15"/>
-            <feFuncG type="discrete" tableValues="0.56"/>
-            <feFuncB type="discrete" tableValues="0.37"/>
-          </feComponentTransfer>
-          <feComposite in="greenMask" in2="spec" operator="arithmetic" k1="0" k2="1" k3="0.72" k4="0" result="shaded"/>
-          <feMerge>
-            <feMergeNode in="shaded"/>
-          </feMerge>
+        <filter id="balloonShadowGreen" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#11462d" flood-opacity="0.32"/>
         </filter>
       </defs>
+
+      <path d="M168 118 C135 162 200 185 270 156 C380 112 520 198 665 154 C718 138 745 112 732 95"
+            stroke="#b42a32" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.82"/>
+      <path d="M106 204 C62 248 122 292 225 274 C365 250 510 318 688 286 C766 272 820 245 815 215"
+            stroke="#b42a32" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.82"/>
+
       <g id="balloonLettersGroup"></g>
     </svg>
   </div>
@@ -705,17 +704,17 @@
         <svg class="paper-grain" viewBox="0 0 420 320" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="softPaperGrain">
-              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-              <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.40  0 0 0 0 0.34  0 0 0 0.22 0"/>
+              <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="3" stitchTiles="stitch"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.30  0 0 0 0.28 0"/>
             </filter>
           </defs>
           <rect width="420" height="320" filter="url(#softPaperGrain)"/>
         </svg>
 
         <svg class="paper-folds" viewBox="0 0 420 320" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="0" y1="106" x2="420" y2="106" stroke="#6c7a72" stroke-width="1" stroke-dasharray="6 5"/>
-          <line x1="0" y1="214" x2="420" y2="214" stroke="#6c7a72" stroke-width="1" stroke-dasharray="6 5"/>
-          <line x1="210" y1="0" x2="210" y2="320" stroke="#6c7a72" stroke-width="0.9" stroke-dasharray="5 6"/>
+          <line x1="0" y1="106" x2="420" y2="106" stroke="#857564" stroke-width="1.1" stroke-dasharray="7 5"/>
+          <line x1="0" y1="214" x2="420" y2="214" stroke="#857564" stroke-width="1.1" stroke-dasharray="7 5"/>
+          <line x1="210" y1="0" x2="210" y2="320" stroke="#857564" stroke-width="1" stroke-dasharray="6 6"/>
         </svg>
 
         <div class="paper-content">
@@ -770,11 +769,11 @@
     ];
 
     const palette = [
-      { name: "Đỏ",         light: "#f27d82", mid: "#d6454b", dark: "#9e292e", sheet: "#fdf4f3" },
-      { name: "Xanh lá",    light: "#7fc29d", mid: "#4a8f6a", dark: "#2e6346", sheet: "#f3f9f5" },
-      { name: "Trắng",      light: "#ffffff", mid: "#f5efe4", dark: "#d9cfc0", sheet: "#fcfaf5" },
-      { name: "Xanh dương", light: "#9ec9ea", mid: "#6ea8d6", dark: "#467aa6", sheet: "#f3f8fc" },
-      { name: "Vàng",       light: "#fae096", mid: "#f0c45a", dark: "#c7962b", sheet: "#fef9ec" }
+      { name: "Đỏ",         light: "#f27d82", mid: "#d6454b", dark: "#9e292e", sheet: "#fdf3ee" },
+      { name: "Xanh lá",    light: "#7fc29d", mid: "#4a8f6a", dark: "#2e6346", sheet: "#f2f8f3" },
+      { name: "Trắng",      light: "#ffffff", mid: "#f5efe4", dark: "#d9cfc0", sheet: "#fbf7ef" },
+      { name: "Xanh dương", light: "#9ec9ea", mid: "#6ea8d6", dark: "#467aa6", sheet: "#f2f7fb" },
+      { name: "Vàng",       light: "#fae096", mid: "#f0c45a", dark: "#c7962b", sheet: "#fdf8ea" }
     ];
 
     const doorScene = document.getElementById("doorScene");
@@ -804,10 +803,23 @@
     let rockets = [];
     let sparks = [];
 
+    // Path bóng bay có lỗ rỗng bên trong chữ (fill-rule="evenodd")
+    const glyphPaths = {
+      H: "M-27 -34 L-11 -34 L-11 -8 L11 -8 L11 -34 L27 -34 L27 34 L11 34 L11 8 L-11 8 L-11 34 L-27 34 Z",
+      A: "M-6 -34 L6 -34 L31 34 L14 34 L9 18 L-9 18 L-14 34 L-31 34 Z M0 -15 L-7 5 L7 5 Z",
+      P: "M-24 -34 L8 -34 C23 -34 30 -24 30 -11 C30 2 23 11 8 11 L-8 11 L-8 34 L-24 34 Z M-8 -20 L-8 -2 L6 -2 C12 -2 15 -6 15 -11 C15 -16 12 -20 6 -20 Z",
+      Y: "M-28 -34 L-12 -34 L0 -9 L12 -34 L28 -34 L9 5 L9 34 L-9 34 L-9 5 Z",
+      B: "M-25 -34 L9 -34 C23 -34 30 -26 30 -16 C30 -9 26 -4 20 -2 C27 0 32 6 32 15 C32 27 23 34 9 34 L-25 34 Z M-9 -21 L-9 -7 L6 -7 C11 -7 14 -10 14 -14 C14 -18 11 -21 6 -21 Z M-9 5 L-9 21 L7 21 C13 21 16 18 16 13 C16 8 13 5 7 5 Z",
+      I: "M-10 -34 L10 -34 L10 34 L-10 34 Z",
+      R: "M-25 -34 L9 -34 C23 -34 30 -25 30 -13 C30 -3 25 3 17 6 L32 34 L14 34 L2 10 L-9 10 L-9 34 L-25 34 Z M-9 -21 L-9 -4 L6 -4 C11 -4 14 -7 14 -12.5 C14 -18 11 -21 6 -21 Z",
+      T: "M-30 -34 L30 -34 L30 -18 L9 -18 L9 34 L-9 34 L-9 -18 L-30 -18 Z",
+      D: "M-26 -34 L4 -34 C23 -34 33 -21 33 0 C33 21 23 34 4 34 L-26 34 Z M-10 -19 L-10 19 L3 19 C12 19 17 12 17 0 C17 -12 12 -19 3 -19 Z"
+    };
+
     function renderBalloonBanner() {
       const rows = [
-        { text: "HAPPY",    startX: 275, endX: 645, baseY: 108, curve: 32, scale: 1.08 },
-        { text: "BIRTHDAY", startX: 195, endX: 725, baseY: 224, curve: 38, scale: 1.02 }
+        { text: "HAPPY",    startX: 280, endX: 640, baseY: 122, curve: 26, scale: 1.04 },
+        { text: "BIRTHDAY", startX: 185, endX: 735, baseY: 238, curve: 32, scale: 0.98 }
       ];
 
       let colorToggle = 0;
@@ -821,19 +833,20 @@
           const x = row.startX + (row.endX - row.startX) * t;
           const arch = 4 * t * (1 - t) * row.curve;
           const y = row.baseY + arch;
-          const tilt = (t - 0.5) * 18;
+          const tilt = (t - 0.5) * 16;
           const isRed = colorToggle % 2 === 0;
-          const filterUrl = isRed ? "url(#balloonPuffRed)" : "url(#balloonPuffGreen)";
+          const fill = isRed ? "#df6a73" : "#5cb084";
+          const stroke = isRed ? "#96242b" : "#1f5a3e";
+          const filterUrl = isRed ? "url(#balloonShadowRed)" : "url(#balloonShadowGreen)";
+          const pathData = glyphPaths[ch] || "";
           colorToggle++;
 
           const delay = ((rIdx * 5 + i) * 0.14).toFixed(2);
           parts.push(`
             <g class="balloon-letter" style="animation-delay:${delay}s">
               <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${row.scale})" filter="${filterUrl}">
-                <text x="0" y="22" text-anchor="middle"
-                  font-family="'Mali', cursive, sans-serif"
-                  font-weight="700" font-size="82"
-                  fill="#ffffff">${ch}</text>
+                <path d="${pathData}" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="11" stroke-linejoin="round"/>
+                <path d="${pathData}" fill="${fill}" fill-rule="evenodd"/>
               </g>
             </g>
           `);
