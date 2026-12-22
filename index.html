@@ -245,6 +245,93 @@
       50% { transform: rotate(-3deg); }
     }
 
+    /* Ngôi sao vàng phát sáng ở giữa vòng hạc */
+    .center-star {
+      position: fixed;
+      left: 50%;
+      top: 43%;
+      width: clamp(92px, 18vw, 134px);
+      height: clamp(92px, 18vw, 134px);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 21;
+      transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.2, 1.3, 0.3, 1);
+    }
+
+    .center-star.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: starPulse 2.4s ease-in-out infinite;
+    }
+
+    .center-star.flare {
+      animation: starFlareBlast 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .center-star svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter:
+        drop-shadow(0 0 14px rgba(255, 222, 59, 0.85))
+        drop-shadow(0 0 32px rgba(255, 196, 0, 0.55));
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.96) rotate(-3deg);
+        filter: brightness(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1) rotate(3deg);
+        filter: brightness(1.28);
+      }
+    }
+
+    @keyframes starFlareBlast {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08) rotate(0deg);
+        filter: brightness(1.5);
+      }
+      45% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(2.25) rotate(28deg);
+        filter: brightness(2.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.6) rotate(56deg);
+        filter: brightness(3.5);
+      }
+    }
+
+    .star-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 28;
+      opacity: 0;
+      background: radial-gradient(
+        circle at var(--fx, 50%) var(--fy, 43%),
+        rgba(255, 250, 204, 0.96) 0%,
+        rgba(255, 214, 56, 0.52) 24%,
+        rgba(255, 214, 56, 0) 62%
+      );
+      transition: opacity 0.25s ease;
+    }
+
+    .star-flash.active {
+      animation: screenFlash 0.85s ease-out forwards;
+    }
+
+    @keyframes screenFlash {
+      0% { opacity: 0; }
+      28% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
     .cranes-sky {
       position: fixed;
       inset: 0;
@@ -713,6 +800,23 @@
     </div>
   </main>
 
+  <div class="center-star" id="centerStar" aria-hidden="true">
+    <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="starGlowGrad" cx="50%" cy="48%" r="54%">
+          <stop offset="0%" stop-color="#fffbe0"/>
+          <stop offset="40%" stop-color="#ffe01a"/>
+          <stop offset="100%" stop-color="#f7be00"/>
+        </radialGradient>
+      </defs>
+      <circle cx="80" cy="80" r="56" fill="#ffdf24" opacity="0.24"/>
+      <path d="M80 12 C85 12 88 15 90 20 L106 54 L143 59 C149 60 153 64 153 69 C153 73 151 77 147 80 L120 106 L127 143 C128 148 125 153 120 154 C116 155 112 154 108 152 L80 134 L52 152 C48 154 44 155 40 154 C35 153 32 148 33 143 L40 106 L13 80 C9 77 7 73 7 69 C7 64 11 60 17 59 L54 54 L70 20 C72 15 75 12 80 12 Z"
+            fill="url(#starGlowGrad)" stroke="#ffcf00" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="star-flash" id="starFlash" aria-hidden="true"></div>
+
   <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
 
   <div class="birthday-banner" id="birthdayBanner" aria-live="polite">
@@ -827,6 +931,8 @@
     const controls = document.getElementById("controls");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const resetBtn = document.getElementById("resetBtn");
+    const centerStar = document.getElementById("centerStar");
+    const starFlash = document.getElementById("starFlash");
     const birthdayBanner = document.getElementById("birthdayBanner");
     const balloonLettersGroup = document.getElementById("balloonLettersGroup");
     const fireworksCanvas = document.getElementById("fireworksCanvas");
@@ -837,6 +943,8 @@
     let currentColors = [];
     let pendingCraneBtn = null;
     let pendingCraneIdx = null;
+    let celebrationTriggered = false;
+    let starBlastTimer = null;
     let fwRaf = null;
     let fwTimer = null;
     let rockets = [];
@@ -905,6 +1013,23 @@
 
     const fwColors = ["#e33d45", "#2d9b66", "#f5c451", "#ff7582", "#74d6a3", "#fff8e7"];
 
+    function getStarCenter() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const bottomReserve = vw <= 600 ? 156 : 126;
+      const x = vw * 0.5;
+      const y = Math.min(vh * 0.43, (vh - bottomReserve) * 0.52);
+      return { x, y };
+    }
+
+    function positionCenterStar() {
+      const { x, y } = getStarCenter();
+      centerStar.style.left = `${x.toFixed(1)}px`;
+      centerStar.style.top = `${y.toFixed(1)}px`;
+      starFlash.style.setProperty("--fx", `${((x / window.innerWidth) * 100).toFixed(1)}%`);
+      starFlash.style.setProperty("--fy", `${((y / window.innerHeight) * 100).toFixed(1)}%`);
+    }
+
     function spawnRocket() {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -932,6 +1057,25 @@
           decay: 0.015 + Math.random() * 0.016,
           size: 2.2 + Math.random() * 2.6,
           color: Math.random() < 0.25 ? "#fff7d6" : r.color
+        });
+      }
+    }
+
+    function explodeCenterStar() {
+      const { x, y } = getStarCenter();
+      const goldPalette = ["#fffbe0", "#ffe01a", "#ffc400", "#fff29c", "#ff9d00"];
+      for (let i = 0; i < 84; i++) {
+        const angle = (Math.PI * 2 * i) / 84 + (Math.random() - 0.5) * 0.14;
+        const speed = 3.2 + Math.random() * 9.5;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.014,
+          size: 2.8 + Math.random() * 4.4,
+          color: goldPalette[Math.floor(Math.random() * goldPalette.length)]
         });
       }
     }
@@ -983,25 +1127,47 @@
     }
 
     function startCelebration() {
+      if (celebrationTriggered) return;
+      celebrationTriggered = true;
+
       hint.classList.add("hidden");
       shuffleBtn.style.display = "none";
-      birthdayBanner.classList.add("show");
+      positionCenterStar();
+
+      centerStar.classList.add("show");
+      centerStar.classList.remove("flare");
+      void centerStar.offsetWidth;
+      centerStar.classList.add("flare");
+
+      starFlash.classList.remove("active");
+      void starFlash.offsetWidth;
+      starFlash.classList.add("active");
+
       fireworksCanvas.classList.add("show");
-
-      spawnRocket();
-      setTimeout(spawnRocket, 240);
-      setTimeout(spawnRocket, 480);
-
-      clearInterval(fwTimer);
-      fwTimer = setInterval(() => {
-        spawnRocket();
-        if (Math.random() < 0.6) setTimeout(spawnRocket, 260);
-      }, 760);
-
+      explodeCenterStar();
       if (!fwRaf) loopFireworks();
+
+      clearTimeout(starBlastTimer);
+      starBlastTimer = setTimeout(() => {
+        centerStar.classList.remove("show", "flare");
+        birthdayBanner.classList.add("show");
+
+        spawnRocket();
+        setTimeout(spawnRocket, 240);
+        setTimeout(spawnRocket, 480);
+
+        clearInterval(fwTimer);
+        fwTimer = setInterval(() => {
+          spawnRocket();
+          if (Math.random() < 0.6) setTimeout(spawnRocket, 260);
+        }, 760);
+      }, 620);
     }
 
     function stopCelebration() {
+      celebrationTriggered = false;
+      clearTimeout(starBlastTimer);
+      starBlastTimer = null;
       clearInterval(fwTimer);
       fwTimer = null;
       if (fwRaf) {
@@ -1011,6 +1177,8 @@
       rockets = [];
       sparks = [];
       fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      centerStar.classList.remove("show", "flare");
+      starFlash.classList.remove("active");
       fireworksCanvas.classList.remove("show");
       birthdayBanner.classList.remove("show");
       shuffleBtn.style.display = "";
@@ -1106,7 +1274,7 @@
           setTimeout(() => btn.remove(), 350);
         }
         if (step === "cranes" && openedSet.size === wishes.length) {
-          startCelebration();
+          setTimeout(startCelebration, 260);
         }
       }, 400);
     }
@@ -1114,6 +1282,7 @@
     function buildCranes(colors = pickShuffledColors(), animate = true) {
       currentColors = colors;
       const positions = getCirclePositions(wishes.length);
+      positionCenterStar();
       cranesSky.innerHTML = "";
 
       wishes.forEach((item, idx) => {
@@ -1165,6 +1334,8 @@
       controls.classList.add("show");
       setTimeout(() => {
         giftWrap.classList.remove("show");
+        positionCenterStar();
+        if (!celebrationTriggered) centerStar.classList.add("show");
         buildCranes(pickShuffledColors(), true);
       }, 360);
     }
@@ -1187,6 +1358,7 @@
 
     window.addEventListener("resize", () => {
       resizeFireworks();
+      positionCenterStar();
       if (step === "cranes" && currentColors.length) {
         buildCranes(currentColors, false);
       }
