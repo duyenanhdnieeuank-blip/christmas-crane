@@ -201,12 +201,12 @@
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 18px 26px rgba(36, 54, 44, 0.16));
+      filter: drop-shadow(0 18px 26px rgba(36, 54, 44, 0.14));
     }
 
     .gift-lid-group {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      transform-origin: 150px 132px;
+      transform-origin: 150px 136px;
     }
 
     .gift-base-group {
@@ -355,7 +355,6 @@
       place-items: center;
     }
 
-    /* Texture tờ giấy ấm mịn kiểu thư trước */
     .paper-sheet {
       position: relative;
       width: 100%;
@@ -621,39 +620,40 @@
             <stop offset="0%" stop-color="#cc3236"/>
             <stop offset="100%" stop-color="#9e1e22"/>
           </linearGradient>
-          <linearGradient id="bowGreenGrad" x1="0.2" y1="0" x2="0.8" y2="1">
-            <stop offset="0%" stop-color="#3c8864"/>
-            <stop offset="55%" stop-color="#2c6b4d"/>
-            <stop offset="100%" stop-color="#1b4632"/>
-          </linearGradient>
         </defs>
 
         <g class="gift-base-group">
           <path d="M62 152 C60 152 58 154 58 156 L62 320 C62 325 66 328 71 328 L229 328 C234 328 238 325 238 320 L242 156 C242 154 240 152 238 152 Z" fill="url(#boxRedBody)"/>
           <path d="M60 156 L240 156 L240 176 L60 176 Z" fill="#6b1115" opacity="0.35"/>
 
+          <!-- Ruy băng xanh lá dọc -->
           <path d="M134 152 L166 152 L168 328 L132 328 Z" fill="#2c6b4d"/>
 
+          <!-- Dải ruy băng xoắn zigzag xanh lá -->
           <path d="M114 148
                    C96 160 128 174 102 186
                    C82 196 122 212 94 226
                    C78 234 118 250 96 266
                    C84 275 110 290 102 308"
-                stroke="#2c6b4d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                stroke="#2c6b4d" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </g>
 
         <g class="gift-lid-group">
-          <!-- Nơ xanh lá uốn lượn mềm mại, không thô -->
-          <path d="M150 128 C126 116 96 64 118 48 C136 35 148 84 150 128 Z" fill="url(#bowGreenGrad)"/>
-          <path d="M150 128 C174 116 208 66 226 84 C242 100 194 124 150 128 Z" fill="url(#bowGreenGrad)"/>
-          <path d="M150 128 C116 132 76 118 76 134 C76 146 116 138 150 128 Z" fill="#245a40"/>
-          <path d="M150 128 C184 132 224 118 224 134 C224 146 184 138 150 128 Z" fill="#245a40"/>
-          <!-- Đuôi nơ rủ nhẹ -->
-          <path d="M144 132 C132 152 124 166 132 178" stroke="#2c6b4d" stroke-width="8" stroke-linecap="round" fill="none"/>
-          <path d="M156 132 C170 150 180 164 174 176" stroke="#23573f" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-          <!-- Nút thắt ở giữa -->
-          <rect x="139" y="117" width="22" height="22" rx="8" fill="#3a8461" stroke="#1b4632" stroke-width="2"/>
+          <!-- Nơ nét cọ xanh lá mềm mại theo ảnh mẫu -->
+          <path d="M150 134
+                   C120 124 72 68 100 48
+                   C124 32 146 98 150 134
+                   C160 88 214 54 228 84
+                   C240 110 184 128 150 134
+                   C130 102 148 54 176 58
+                   C198 62 176 116 150 134
+                   C106 142 62 144 64 156
+                   C66 166 116 148 150 134
+                   C182 130 226 138 220 148
+                   C214 158 176 142 150 134 Z"
+                stroke="#2c6b4d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="#2c6b4d"/>
 
+          <!-- Nắp hộp đỏ -->
           <rect x="44" y="122" width="212" height="36" rx="7" fill="url(#lidRedBody)"/>
           <rect x="134" y="122" width="32" height="36" fill="#2c6b4d"/>
         </g>
@@ -803,7 +803,6 @@
     let rockets = [];
     let sparks = [];
 
-    // Path bóng bay có lỗ rỗng bên trong chữ (fill-rule="evenodd")
     const glyphPaths = {
       H: "M-27 -34 L-11 -34 L-11 -8 L11 -8 L11 -34 L27 -34 L27 34 L11 34 L11 8 L-11 8 L-11 34 L-27 34 Z",
       A: "M-6 -34 L6 -34 L31 34 L14 34 L9 18 L-9 18 L-14 34 L-31 34 Z M0 -15 L-7 5 L7 5 Z",
