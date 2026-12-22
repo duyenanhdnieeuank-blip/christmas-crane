@@ -15,7 +15,6 @@
       --door-wood: #8f4a3b;
       --tag-paper: #fcf8f0;
       --tag-gold: #d9b45a;
-      --paper: #fcf8f0;
       --ink: #24362c;
       --muted: #5a7064;
     }
@@ -50,24 +49,28 @@
     }
 
     .hint {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--muted);
       text-align: center;
       z-index: 30;
-      transition: opacity 0.3s ease, bottom 0.35s ease;
+      transition: opacity 0.3s ease, bottom 0.35s ease, font-size 0.35s ease;
     }
 
     .hint.bottom-dock {
       position: fixed;
       left: 50%;
-      bottom: 18px;
+      bottom: 72px;
       transform: translateX(-50%);
-      width: calc(100% - 260px);
-      max-width: 420px;
-      text-align: left;
-      font-size: 15.5px;
-      line-height: 1.35;
+      width: calc(100% - 48px);
+      max-width: 520px;
+      text-align: center;
+      font-size: 20px;
+      line-height: 1.4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.78);
+      backdrop-filter: blur(4px);
       pointer-events: none;
     }
 
@@ -284,9 +287,9 @@
     .crane-btn {
       position: fixed;
       left: 50%;
-      top: 62%;
-      width: 108px;
-      height: 92px;
+      top: 56%;
+      width: clamp(78px, 14vw, 108px);
+      height: clamp(66px, 12vw, 92px);
       padding: 0;
       border: 0;
       background: transparent;
@@ -328,61 +331,135 @@
 
     @keyframes bob {
       0%, 100% { margin-top: 0; }
-      50% { margin-top: -10px; }
+      50% { margin-top: -9px; }
     }
 
-    .modal {
+    /* Overlay mở hạc thành tờ giấy nhăn */
+    .unfold-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 42, 33, 0.38);
-      backdrop-filter: blur(4px);
+      background: rgba(24, 36, 30, 0.42);
+      backdrop-filter: blur(5px);
       display: none;
-      place-items: center;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
-      z-index: 50;
-    }
-
-    .modal.show { display: grid; }
-
-    .note-paper {
-      width: 100%;
-      max-width: 390px;
-      background: var(--paper);
-      border-radius: 20px;
-      padding: 28px 24px;
-      border: 2px solid rgba(47, 93, 70, 0.25);
-      box-shadow: 0 24px 56px rgba(24, 42, 33, 0.28);
-      transform: scaleY(0.12) rotate(-3deg);
-      transform-origin: center;
+      z-index: 60;
       opacity: 0;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transition: opacity 0.35s ease;
     }
 
-    .modal.show .note-paper {
-      transform: scaleY(1) rotate(0deg);
+    .unfold-backdrop.show {
+      display: flex;
       opacity: 1;
+    }
+
+    .unfold-stage {
+      position: relative;
+      width: min(410px, 92vw);
+      min-height: 330px;
+      perspective: 1400px;
+      display: grid;
+      place-items: center;
+    }
+
+    .crumpled-paper {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      padding: 32px 28px 28px;
+      border-radius: 10px;
+      background-color: var(--sheet-tint, #f6f3ec);
+      box-shadow:
+        0 26px 60px rgba(18, 28, 23, 0.34),
+        inset 0 0 32px rgba(90, 78, 60, 0.14);
+      overflow: hidden;
+      transform-origin: center center;
+      transform:
+        translate(var(--from-dx, 0px), var(--from-dy, 0px))
+        scale(0.24, 0.18)
+        rotateX(65deg)
+        rotateY(-28deg)
+        rotate(-18deg);
+      opacity: 0.15;
+      transition:
+        transform 0.72s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.32s ease,
+        border-radius 0.72s ease;
+    }
+
+    .unfold-backdrop.expanded .crumpled-paper {
+      transform: translate(0px, 0px) scale(1, 1) rotateX(0deg) rotateY(0deg) rotate(-0.8deg);
+      opacity: 1;
+      border-radius: 6px;
+    }
+
+    /* Lớp texture nhăn kiểu ảnh mẫu */
+    .crumple-texture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+    }
+
+    .paper-creases {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .paper-content {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.36s ease 0.34s, transform 0.42s ease 0.34s;
+    }
+
+    .unfold-backdrop.expanded .paper-content {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .note-tag {
       font-size: 13px;
       font-weight: 700;
-      color: #b9383c;
+      color: #9e292e;
       margin-bottom: 8px;
+      letter-spacing: 0.2px;
     }
 
-    .note-paper h2 { margin: 0 0 12px; font-size: 22px; }
-    .note-paper p { margin: 0 0 20px; font-size: 18px; line-height: 1.75; white-space: pre-line; }
+    .paper-content h2 {
+      margin: 0 0 12px;
+      font-size: 23px;
+      color: #1f2d25;
+    }
+
+    .paper-content p {
+      margin: 0 0 22px;
+      font-size: 18px;
+      line-height: 1.78;
+      color: #24332b;
+      white-space: pre-line;
+    }
 
     .close-btn {
       border: 0;
       border-radius: 999px;
-      padding: 10px 20px;
+      padding: 10px 22px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       background: var(--pine);
       color: #fff;
       cursor: pointer;
+      box-shadow: 0 6px 14px rgba(47, 93, 70, 0.25);
     }
 
     .controls {
@@ -417,10 +494,17 @@
 
     @media (max-width: 600px) {
       .hint.bottom-dock {
-        bottom: 62px;
+        bottom: 108px;
         left: 50%;
         width: calc(100% - 32px);
+        font-size: 17px;
         text-align: center;
+      }
+
+      .controls {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
       }
     }
   </style>
@@ -531,13 +615,41 @@
 
   <div class="cranes-sky" id="cranesSky"></div>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true">
-    <article class="note-paper">
-      <div class="note-tag" id="noteTag">Hạc giấy #1</div>
-      <h2 id="noteTitle">Lời chúc</h2>
-      <p id="noteBody"></p>
-      <button type="button" class="close-btn" id="closeModal">Gấp giấy lại</button>
-    </article>
+  <div class="unfold-backdrop" id="unfoldBackdrop" role="dialog" aria-modal="true">
+    <div class="unfold-stage">
+      <article class="crumpled-paper" id="crumpledPaper">
+        <svg class="crumple-texture" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="paperCrumpleFilter" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.022 0.032" numOctaves="4" seed="17" result="noise"/>
+              <feDiffuseLighting in="noise" lighting-color="#ffffff" surfaceScale="5.2" result="light">
+                <feDistantLight azimuth="42" elevation="36"/>
+              </feDiffuseLighting>
+              <feComponentTransfer in="light" result="contrastLight">
+                <feFuncR type="gamma" amplitude="1.15" exponent="1.1"/>
+                <feFuncG type="gamma" amplitude="1.15" exponent="1.1"/>
+                <feFuncB type="gamma" amplitude="1.15" exponent="1.1"/>
+              </feComponentTransfer>
+            </filter>
+          </defs>
+          <rect width="420" height="340" fill="#dcd7ce" filter="url(#paperCrumpleFilter)"/>
+        </svg>
+
+        <svg class="paper-creases" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 112 L138 164 L274 96 L420 148 M76 0 L152 178 L112 340 M274 0 L248 188 L338 340 M0 238 L166 210 L420 262 M138 164 L248 188 L392 78 M54 340 L182 224 L298 340"
+                stroke="#6b6459" stroke-width="1.35" fill="none" stroke-dasharray="none"/>
+          <path d="M138 164 L248 188 M152 178 L182 224"
+                stroke="#ffffff" stroke-width="2" opacity="0.65" fill="none"/>
+        </svg>
+
+        <div class="paper-content">
+          <div class="note-tag" id="noteTag">Hạc giấy #1</div>
+          <h2 id="noteTitle">Lời chúc</h2>
+          <p id="noteBody"></p>
+          <button type="button" class="close-btn" id="closeModal">Gấp giấy lại</button>
+        </div>
+      </article>
+    </div>
   </div>
 
   <div class="controls" id="controls">
@@ -557,30 +669,20 @@
       { title: "Gửi lại", text: "Hạc giấy bay đi rồi, nếu cần thêm một lời chúc nào nữa thì cứ mở lại nhé." }
     ];
 
-    const positions = [
-      { tx: "18%", ty: "22%", rot: "-10deg", delay: "0s" },
-      { tx: "40%", ty: "16%", rot: "7deg",  delay: "0.3s" },
-      { tx: "62%", ty: "17%", rot: "-6deg", delay: "0.6s" },
-      { tx: "82%", ty: "24%", rot: "11deg", delay: "0.2s" },
-      { tx: "16%", ty: "54%", rot: "8deg",  delay: "0.5s" },
-      { tx: "38%", ty: "48%", rot: "-8deg", delay: "0.1s" },
-      { tx: "64%", ty: "49%", rot: "9deg",  delay: "0.4s" },
-      { tx: "84%", ty: "56%", rot: "-11deg",delay: "0.7s" }
-    ];
-
     const palette = [
-      { name: "Đỏ",         light: "#f27d82", mid: "#d6454b", dark: "#9e292e" },
-      { name: "Xanh lá",    light: "#7fc29d", mid: "#4a8f6a", dark: "#2e6346" },
-      { name: "Trắng",      light: "#ffffff", mid: "#f5efe4", dark: "#d9cfc0" },
-      { name: "Xanh dương", light: "#9ec9ea", mid: "#6ea8d6", dark: "#467aa6" },
-      { name: "Vàng",       light: "#fae096", mid: "#f0c45a", dark: "#c7962b" }
+      { name: "Đỏ",         light: "#f27d82", mid: "#d6454b", dark: "#9e292e", sheet: "#fbf0ef" },
+      { name: "Xanh lá",    light: "#7fc29d", mid: "#4a8f6a", dark: "#2e6346", sheet: "#eff7f2" },
+      { name: "Trắng",      light: "#ffffff", mid: "#f5efe4", dark: "#d9cfc0", sheet: "#f6f4ef" },
+      { name: "Xanh dương", light: "#9ec9ea", mid: "#6ea8d6", dark: "#467aa6", sheet: "#eff5fa" },
+      { name: "Vàng",       light: "#fae096", mid: "#f0c45a", dark: "#c7962b", sheet: "#fcf6e6" }
     ];
 
     const doorScene = document.getElementById("doorScene");
     const giftWrap = document.getElementById("giftWrap");
     const cranesSky = document.getElementById("cranesSky");
     const hint = document.getElementById("hint");
-    const modal = document.getElementById("modal");
+    const unfoldBackdrop = document.getElementById("unfoldBackdrop");
+    const crumpledPaper = document.getElementById("crumpledPaper");
     const noteTag = document.getElementById("noteTag");
     const noteTitle = document.getElementById("noteTitle");
     const noteBody = document.getElementById("noteBody");
@@ -591,6 +693,29 @@
 
     let step = "door";
     const openedSet = new Set();
+    let currentColors = [];
+    let activeCraneBtn = null;
+
+    function getCirclePositions(count = wishes.length) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const bottomReserve = vw <= 600 ? 156 : 126;
+      const centerX = vw * 0.5;
+      const centerY = Math.min(vh * 0.43, (vh - bottomReserve) * 0.52);
+      const safeMargin = Math.max(66, Math.min(vw, vh) * 0.13);
+      const radiusX = Math.max(92, vw * 0.5 - safeMargin);
+      const radiusY = Math.max(88, centerY - 62);
+      const radius = Math.min(radiusX, radiusY);
+
+      return Array.from({ length: count }, (_, i) => {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
+        const x = centerX + Math.cos(angle) * radius;
+        const y = centerY + Math.sin(angle) * radius;
+        const rot = ((Math.sin(i * 2.3) * 11)).toFixed(1) + "deg";
+        const delay = ((i * 0.22) % 1.4).toFixed(2) + "s";
+        return { tx: `${x.toFixed(1)}px`, ty: `${y.toFixed(1)}px`, rot, delay };
+      });
+    }
 
     function pickShuffledColors() {
       const result = [];
@@ -617,11 +742,50 @@
       `;
     }
 
-    function buildCranes(colors = pickShuffledColors()) {
+    function unfoldFromCrane(btn, idx, item, color) {
+      activeCraneBtn = btn;
+      openedSet.add(idx);
+      btn.classList.add("opened");
+
+      const rect = btn.getBoundingClientRect();
+      const dx = rect.left + rect.width / 2 - window.innerWidth / 2;
+      const dy = rect.top + rect.height / 2 - window.innerHeight / 2;
+
+      crumpledPaper.style.setProperty("--from-dx", `${dx.toFixed(1)}px`);
+      crumpledPaper.style.setProperty("--from-dy", `${dy.toFixed(1)}px`);
+      crumpledPaper.style.setProperty("--sheet-tint", color.sheet);
+
+      noteTag.textContent = `Hạc giấy #${idx + 1} / 8 · ${color.name}`;
+      noteTitle.textContent = item.title;
+      noteBody.textContent = item.text;
+
+      unfoldBackdrop.classList.remove("expanded");
+      unfoldBackdrop.classList.add("show");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          unfoldBackdrop.classList.add("expanded");
+        });
+      });
+    }
+
+    function foldBackToCrane() {
+      if (!unfoldBackdrop.classList.contains("show")) return;
+      unfoldBackdrop.classList.remove("expanded");
+      setTimeout(() => {
+        unfoldBackdrop.classList.remove("show");
+        activeCraneBtn = null;
+      }, 420);
+    }
+
+    function buildCranes(colors = pickShuffledColors(), animate = true) {
+      currentColors = colors;
+      const positions = getCirclePositions(wishes.length);
       cranesSky.innerHTML = "";
+
       wishes.forEach((item, idx) => {
         const pos = positions[idx];
-        const color = colors[idx];
+        const color = currentColors[idx];
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "crane-btn" + (openedSet.has(idx) ? " opened" : "");
@@ -629,18 +793,17 @@
         btn.style.setProperty("--ty", pos.ty);
         btn.style.setProperty("--rot", pos.rot);
         btn.style.setProperty("--delay", pos.delay);
+        if (!animate) btn.style.transition = "none";
         btn.innerHTML = craneSvg(color);
         btn.setAttribute("aria-label", `Mở hạc giấy số ${idx + 1} (${color.name})`);
-        btn.addEventListener("click", () => {
-          openedSet.add(idx);
-          btn.classList.add("opened");
-          noteTag.textContent = `Hạc giấy #${idx + 1} / 8 · ${color.name}`;
-          noteTitle.textContent = item.title;
-          noteBody.textContent = item.text;
-          modal.classList.add("show");
-        });
+        btn.addEventListener("click", () => unfoldFromCrane(btn, idx, item, color));
         cranesSky.appendChild(btn);
-        requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add("flying")));
+
+        if (animate) {
+          requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add("flying")));
+        } else {
+          btn.classList.add("flying");
+        }
       });
     }
 
@@ -668,14 +831,15 @@
       controls.classList.add("show");
       setTimeout(() => {
         giftWrap.classList.remove("show");
-        buildCranes(pickShuffledColors());
+        buildCranes(pickShuffledColors(), true);
       }, 360);
     }
 
     function resetAll() {
       step = "door";
       openedSet.clear();
-      modal.classList.remove("show");
+      currentColors = [];
+      unfoldBackdrop.classList.remove("expanded", "show");
       controls.classList.remove("show");
       cranesSky.innerHTML = "";
       giftWrap.classList.remove("opened", "zoomed", "show");
@@ -684,11 +848,19 @@
       hint.textContent = "Ở đây hong gõ, vào luông";
     }
 
+    window.addEventListener("resize", () => {
+      if (step === "cranes" && currentColors.length) {
+        buildCranes(currentColors, false);
+      }
+    });
+
     doorScene.addEventListener("click", openDoor);
     giftWrap.addEventListener("click", openGift);
-    shuffleBtn.addEventListener("click", () => buildCranes(pickShuffledColors()));
-    closeModal.addEventListener("click", () => modal.classList.remove("show"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+    shuffleBtn.addEventListener("click", () => buildCranes(pickShuffledColors(), true));
+    closeModal.addEventListener("click", foldBackToCrane);
+    unfoldBackdrop.addEventListener("click", (e) => {
+      if (e.target === unfoldBackdrop) foldBackToCrane();
+    });
     resetBtn.addEventListener("click", resetAll);
   </script>
 </body>
