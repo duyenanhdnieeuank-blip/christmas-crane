@@ -425,7 +425,17 @@
         0 -10px 24px rgba(145, 118, 86, 0.1) inset;
       overflow: hidden;
       cursor: default;
-      transform: rotate(-0.5deg);
+      transform-origin: center center;
+      transform:
+        translate(var(--from-dx, 0px), var(--from-dy, 0px))
+        scale(0.26, 0.2)
+        rotateX(52deg)
+        rotateY(-18deg)
+        rotate(-12deg);
+      opacity: 0.15;
+      transition:
+        transform 0.68s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.3s ease;
     }
 
     .paper-sheet::before {
@@ -437,43 +447,9 @@
       pointer-events: none;
     }
 
-    /* Hiệu ứng mở giấy gấp ba */
-    .paper-sheet.folding { visibility: hidden; }
-
-    .fold-rig {
-      position: absolute;
-      transform-style: preserve-3d;
-      cursor: default;
-    }
-
-    .fold-panel {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      transform-style: preserve-3d;
-    }
-
-    .fold-face {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
-    .fold-face .paper-sheet {
-      position: absolute;
-      left: 0;
-      transform: none;
-      box-shadow: none;
-    }
-
-    .fold-back {
-      transform: rotateX(180deg);
-      background: linear-gradient(160deg, #fffaf0, #e9dcc6);
-      border: 1.5px solid rgba(114, 92, 68, 0.35);
-      border-radius: 6px;
-      box-shadow: 0 8px 18px rgba(20, 34, 27, 0.22);
+    .unfold-backdrop.expanded .paper-sheet {
+      transform: translate(0px, 0px) scale(1, 1) rotateX(0deg) rotateY(0deg) rotate(-0.5deg);
+      opacity: 1;
     }
 
     .paper-grain {
@@ -498,6 +474,14 @@
     .paper-content {
       position: relative;
       z-index: 2;
+      opacity: 0;
+      transform: translateY(7px);
+      transition: opacity 0.34s ease 0.3s, transform 0.4s ease 0.3s;
+    }
+
+    .unfold-backdrop.expanded .paper-content {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .note-tag {
@@ -873,6 +857,7 @@
         <svg class="paper-folds" viewBox="0 0 420 320" preserveAspectRatio="none" aria-hidden="true">
           <line x1="0" y1="106" x2="420" y2="106" stroke="#857564" stroke-width="1.1" stroke-dasharray="7 5"/>
           <line x1="0" y1="214" x2="420" y2="214" stroke="#857564" stroke-width="1.1" stroke-dasharray="7 5"/>
+          <line x1="210" y1="0" x2="210" y2="320" stroke="#857564" stroke-width="1" stroke-dasharray="6 6"/>
         </svg>
 
         <div class="paper-content">
@@ -1245,146 +1230,53 @@
       `;
     }
 
-    let foldRig = null;
-    let foldPanels = [];
-    let foldBusy = false;
-    let foldRun = 0;
-    let foldFrom = { dx: 0, dy: 0 };
-
-    // Cắt tờ giấy thành 3 mảnh: trên, giữa, dưới
-    function createFoldRig() {
-      const w = paperSheet.offsetWidth;
-      const h = paperSheet.offsetHeight;
-      const third = h / 3;
-      const rig = document.createElement("div");
-      rig.className = "fold-rig";
-      rig.style.cssText = `left:${paperSheet.offsetLeft}px;top:${paperSheet.offsetTop}px;width:${w}px;height:${h}px`;
-
-      foldPanels = [0, 1, 2].map((i) => {
-        const panel = document.createElement("div");
-        panel.className = "fold-panel";
-        panel.style.top = `${i * third}px`;
-        panel.style.height = `${third + 0.5}px`;
-        panel.style.transformOrigin = i === 0 ? "50% 100%" : "50% 0%";
-
-        const front = document.createElement("div");
-        front.className = "fold-face";
-        const copy = paperSheet.cloneNode(true);
-        copy.classList.remove("folding");
-        copy.removeAttribute("id");
-        copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-        copy.style.top = `${-i * third}px`;
-        copy.style.height = `${h}px`;
-        front.appendChild(copy);
-        panel.appendChild(front);
-
-        if (i !== 1) {
-          const back = document.createElement("div");
-          back.className = "fold-face fold-back";
-          panel.appendChild(back);
-        }
-        rig.appendChild(panel);
-        return panel;
-      });
-
-      paperSheet.parentNode.appendChild(rig);
-      return rig;
-    }
-
-    // Trạng thái gấp và mở của mảnh trên, mảnh dưới
-    const TOP_FOLDED = "translateZ(3px) rotateX(-180deg)";
-    const TOP_OPEN = "translateZ(0px) rotateX(0deg)";
-    const BOTTOM_FOLDED = "translateZ(1.5px) rotateX(180deg)";
-    const BOTTOM_OPEN = "translateZ(0px) rotateX(0deg)";
-
-    function smallPacket() {
-      return `translate(${foldFrom.dx}px, ${foldFrom.dy}px) scale(0.22) rotate(-14deg)`;
-    }
-
-    function move(el, from, to, duration, delay = 0) {
-      return el.animate(
-        [{ transform: from }, { transform: to }],
-        { duration, delay, easing: "cubic-bezier(0.45, 0.05, 0.25, 1)", fill: "both" }
-      ).finished;
-    }
-
-    function removeFoldRig() {
-      foldRun++;
-      if (foldRig) foldRig.remove();
-      foldRig = null;
-      foldPanels = [];
-      foldBusy = false;
-      paperSheet.classList.remove("folding");
-    }
-
-    async function unfoldFromCrane(btn, idx, item, color) {
+    function unfoldFromCrane(btn, idx, item, color) {
       if (openedSet.has(idx)) return;
-      removeFoldRig();
       pendingCraneBtn = btn;
       pendingCraneIdx = idx;
 
       const rect = btn.getBoundingClientRect();
-      foldFrom = {
-        dx: rect.left + rect.width / 2 - window.innerWidth / 2,
-        dy: rect.top + rect.height / 2 - window.innerHeight / 2
-      };
+      const dx = rect.left + rect.width / 2 - window.innerWidth / 2;
+      const dy = rect.top + rect.height / 2 - window.innerHeight / 2;
 
+      paperSheet.style.setProperty("--from-dx", `${dx.toFixed(1)}px`);
+      paperSheet.style.setProperty("--from-dy", `${dy.toFixed(1)}px`);
       paperSheet.style.setProperty("--sheet-tint", color.sheet);
+
       noteTag.textContent = `Hạc giấy #${idx + 1} / ${wishes.length} · ${color.name}`;
       noteTitle.textContent = item.title;
       noteBody.textContent = item.text;
 
+      unfoldBackdrop.classList.remove("expanded");
       unfoldBackdrop.classList.add("show");
-      foldRig = createFoldRig();
-      paperSheet.classList.add("folding");
 
-      const [top, , bottom] = foldPanels;
-      top.style.transform = TOP_FOLDED;
-      bottom.style.transform = BOTTOM_FOLDED;
-
-      const run = ++foldRun;
-      foldBusy = true;
-      try {
-        // 1. Gói giấy bay từ con hạc ra giữa  2. Mở nắp trên  3. Mở nắp dưới
-        await move(foldRig, smallPacket(), "rotate(-0.5deg)", 600);
-        await move(top, TOP_FOLDED, TOP_OPEN, 550, 120);
-        await move(bottom, BOTTOM_FOLDED, BOTTOM_OPEN, 550);
-      } catch (e) { return; }
-      if (run !== foldRun) return;
-      removeFoldRig();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          unfoldBackdrop.classList.add("expanded");
+        });
+      });
     }
 
-    async function foldBackAndRemoveCrane() {
-      if (!unfoldBackdrop.classList.contains("show") || foldBusy) return;
+    function foldBackAndRemoveCrane() {
+      if (!unfoldBackdrop.classList.contains("show")) return;
+      unfoldBackdrop.classList.remove("expanded");
 
       const btn = pendingCraneBtn;
       const idx = pendingCraneIdx;
-      foldRig = createFoldRig();
-      paperSheet.classList.add("folding");
-      const [top, , bottom] = foldPanels;
-      const run = ++foldRun;
-      foldBusy = true;
-
-      try {
-        await move(bottom, BOTTOM_OPEN, BOTTOM_FOLDED, 380);
-        await move(top, TOP_OPEN, TOP_FOLDED, 380);
-        await move(foldRig, "rotate(-0.5deg)", smallPacket(), 420);
-      } catch (e) { return; }
-      if (run !== foldRun) return;
-
       pendingCraneBtn = null;
       pendingCraneIdx = null;
-      unfoldBackdrop.classList.remove("show");
-      removeFoldRig();
 
-      if (idx !== null) openedSet.add(idx);
-      if (btn) {
-        btn.classList.add("vanishing");
-        setTimeout(() => btn.remove(), 350);
-      }
-      if (step === "cranes" && openedSet.size === wishes.length) {
-        setTimeout(startCelebration, 260);
-      }
+      setTimeout(() => {
+        unfoldBackdrop.classList.remove("show");
+        if (idx !== null) openedSet.add(idx);
+        if (btn) {
+          btn.classList.add("vanishing");
+          setTimeout(() => btn.remove(), 350);
+        }
+        if (step === "cranes" && openedSet.size === wishes.length) {
+          setTimeout(startCelebration, 260);
+        }
+      }, 400);
     }
 
     function buildCranes(colors = pickShuffledColors(), animate = true) {
@@ -1455,8 +1347,7 @@
       pendingCraneBtn = null;
       pendingCraneIdx = null;
       stopCelebration();
-      removeFoldRig();
-      unfoldBackdrop.classList.remove("show");
+      unfoldBackdrop.classList.remove("expanded", "show");
       controls.classList.remove("show");
       cranesSky.innerHTML = "";
       giftWrap.classList.remove("opened", "zoomed", "show");
@@ -1477,7 +1368,7 @@
     giftWrap.addEventListener("click", openGift);
     shuffleBtn.addEventListener("click", () => buildCranes(pickShuffledColors(), true));
     unfoldBackdrop.addEventListener("click", (e) => {
-      if (!e.target.closest(".paper-sheet, .fold-rig")) foldBackAndRemoveCrane();
+      if (!paperSheet.contains(e.target)) foldBackAndRemoveCrane();
     });
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") foldBackAndRemoveCrane();
