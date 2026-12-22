@@ -57,6 +57,11 @@
       transition: opacity 0.3s ease, bottom 0.35s ease, font-size 0.35s ease;
     }
 
+    .hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .hint.bottom-dock {
       position: fixed;
       left: 50%;
@@ -219,61 +224,58 @@
       opacity: 0;
     }
 
+    /* Tag kiểu thẻ treo trắng vát góc + dây quai sẫm màu */
     .gift-tag {
       position: absolute;
-      right: 12px;
-      top: 170px;
-      transform-origin: 24px -18px;
+      right: -8px;
+      top: 138px;
+      width: 112px;
+      transform-origin: 54px 6px;
       z-index: 6;
-      animation: tagSwing 2.8s ease-in-out infinite;
+      animation: tagSwing 2.9s ease-in-out infinite;
       transition: opacity 0.35s ease;
+      filter: drop-shadow(0 10px 14px rgba(24, 36, 30, 0.24));
     }
 
     .gift-wrap.opened .gift-tag { opacity: 0; }
 
-    .gift-tag-card {
-      min-width: 118px;
-      padding: 8px 12px 9px 18px;
-      background: linear-gradient(180deg, #ffe299, #f2b749);
-      border: 1.5px solid #b57718;
-      border-radius: 6px 14px 14px 6px;
-      box-shadow: 0 8px 18px rgba(36, 54, 44, 0.24);
-      transform: rotate(7deg);
-      position: relative;
+    .gift-tag-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
     }
 
-    .gift-tag-card::before {
-      content: "";
+    .gift-tag-text {
       position: absolute;
-      left: 6px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #8e1e26;
-      border: 1.5px solid #fff2c4;
+      left: 0;
+      right: 0;
+      top: 48px;
+      padding: 0 8px;
+      text-align: center;
+      pointer-events: none;
     }
 
     .gift-tag-label {
       display: block;
       font-size: 11px;
       font-weight: 700;
-      color: #7c1820;
-      line-height: 1;
+      color: #6e7772;
+      line-height: 1.1;
       margin-bottom: 2px;
     }
 
     .gift-tag-name {
       display: block;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #241612;
-      white-space: nowrap;
+      color: #222b26;
+      line-height: 1.25;
+      word-break: break-word;
     }
 
     @keyframes tagSwing {
-      0%, 100% { transform: rotate(3deg); }
+      0%, 100% { transform: rotate(6deg); }
       50% { transform: rotate(-4deg); }
     }
 
@@ -425,7 +427,7 @@
 
     .paper-content h2 {
       margin: 0 0 12px;
-      font-size: 23px;
+      font-size: 24px;
       color: #203127;
     }
 
@@ -441,6 +443,59 @@
       font-size: 12.5px;
       color: var(--muted);
       margin-top: 14px;
+    }
+
+    .fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 22;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .fireworks-canvas.show {
+      opacity: 1;
+    }
+
+    .birthday-banner {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      pointer-events: none;
+      z-index: 32;
+      opacity: 0;
+      transform: scale(0.84) translateY(24px);
+      transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.2, 1.2, 0.3, 1);
+    }
+
+    .birthday-banner.show {
+      display: flex;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .balloon-banner-svg {
+      width: min(860px, 96vw);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 18px 28px rgba(24, 38, 30, 0.22));
+    }
+
+    .balloon-letter {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: balloonFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
     }
 
     .controls {
@@ -586,13 +641,41 @@
       </svg>
 
       <div class="gift-tag" aria-hidden="true">
-        <div class="gift-tag-card">
+        <svg class="gift-tag-svg" viewBox="0 0 112 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M56 33 C51 20 45 7 56 5 C69 3 68 23 56 33 Z" stroke="#3f4341" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M56 26 L56 42" stroke="#3f4341" stroke-width="4" stroke-linecap="round"/>
+          <path d="M35 34 L77 34 L100 56 L100 124 C100 128.4 96.4 132 92 132 L20 132 C15.6 132 12 128.4 12 124 L12 56 Z" fill="#f7f5f0" stroke="#d8d3c9" stroke-width="1.5"/>
+          <circle cx="56" cy="43" r="5.5" fill="#c7ccd1" stroke="#aeb4b8" stroke-width="1.2"/>
+        </svg>
+        <div class="gift-tag-text">
           <span class="gift-tag-label">to:</span>
           <span class="gift-tag-name">Tăng Hoàng Khải</span>
         </div>
       </div>
     </div>
   </main>
+
+  <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+
+  <div class="birthday-banner" id="birthdayBanner" aria-live="polite">
+    <svg class="balloon-banner-svg" id="balloonBannerSvg" viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="foilRed" cx="35%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#ff8c92"/>
+          <stop offset="45%" stop-color="#d92b35"/>
+          <stop offset="100%" stop-color="#7c1017"/>
+        </radialGradient>
+        <radialGradient id="foilGreen" cx="35%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#8ae0b2"/>
+          <stop offset="45%" stop-color="#248558"/>
+          <stop offset="100%" stop-color="#11462d"/>
+        </radialGradient>
+      </defs>
+      <path d="M160 72 Q460 156 760 72" stroke="rgba(47,93,70,0.28)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+      <path d="M75 188 Q460 288 845 188" stroke="rgba(185,56,60,0.26)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+      <g id="balloonLettersGroup"></g>
+    </svg>
+  </div>
 
   <div class="cranes-sky" id="cranesSky"></div>
 
@@ -631,7 +714,6 @@
   </div>
 
   <script>
-    // Thứ tự theo chiều kim đồng hồ bắt đầu từ đỉnh (12h -> 1h30 -> 3h -> 4h30 -> 6h -> 7h30 -> 9h -> 10h30)
     const wishes = [
       {
         title: "Rực rỡ",
@@ -658,7 +740,7 @@
         text: "Nói gì thì nói, chúc anh dù cho có phải vật lộn với cuộc sống ngoài kia thì vẫn sẽ tìm được bình yên, nhẹ lòng anh nhé"
       },
       {
-        title: "Ngôi sao của anh",
+        title: "✦",
         text: "Vì anh luôn là ngôi sao rực rỡ nhất trong bầu trời của anh, là khoảng khắc đẹp nhất trong cuốn phim cuộc đời của bản thân và là nốt thăng cũng là nốt trầm trong bài hát của chính mình. Chúc cho anh mọi điều tốt đẹp nhất"
       },
       {
@@ -687,12 +769,184 @@
     const controls = document.getElementById("controls");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const resetBtn = document.getElementById("resetBtn");
+    const birthdayBanner = document.getElementById("birthdayBanner");
+    const balloonLettersGroup = document.getElementById("balloonLettersGroup");
+    const fireworksCanvas = document.getElementById("fireworksCanvas");
+    const fwCtx = fireworksCanvas.getContext("2d");
 
     let step = "door";
     const openedSet = new Set();
     let currentColors = [];
     let pendingCraneBtn = null;
     let pendingCraneIdx = null;
+    let fwRaf = null;
+    let fwTimer = null;
+    let rockets = [];
+    let sparks = [];
+
+    function renderBalloonBanner() {
+      const rows = [
+        { text: "HAPPY",    startX: 215, endX: 705, baseY: 88,  curve: 46, scale: 1.04 },
+        { text: "BIRTHDAY", startX: 115, endX: 805, baseY: 204, curve: 54, scale: 0.96 }
+      ];
+
+      let colorToggle = 0;
+      const parts = [];
+
+      rows.forEach((row, rIdx) => {
+        const chars = row.text.split("");
+        const n = chars.length;
+        chars.forEach((ch, i) => {
+          const t = n === 1 ? 0.5 : i / (n - 1);
+          const x = row.startX + (row.endX - row.startX) * t;
+          const arch = 4 * t * (1 - t) * row.curve;
+          const y = row.baseY + arch;
+          const tilt = (t - 0.5) * 24;
+          const fill = colorToggle % 2 === 0 ? "url(#foilRed)" : "url(#foilGreen)";
+          const stroke = colorToggle % 2 === 0 ? "#690c12" : "#0e3b26";
+          colorToggle++;
+
+          const delay = ((rIdx * 5 + i) * 0.16).toFixed(2);
+          parts.push(`
+            <g class="balloon-letter" style="animation-delay:${delay}s">
+              <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${row.scale})">
+                <ellipse cx="0" cy="-34" rx="5" ry="4" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+                <text x="0" y="18" text-anchor="middle"
+                  font-family="'Mali', cursive, sans-serif"
+                  font-weight="700" font-size="68"
+                  fill="${fill}" stroke="${stroke}" stroke-width="7.5"
+                  stroke-linejoin="round" paint-order="stroke">${ch}</text>
+                <path d="M-12 -14 Q-16 -2 -9 10" stroke="rgba(255,255,255,0.68)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+              </g>
+            </g>
+          `);
+        });
+      });
+
+      balloonLettersGroup.innerHTML = parts.join("");
+    }
+    renderBalloonBanner();
+
+    function resizeFireworks() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fireworksCanvas.width = window.innerWidth * dpr;
+      fireworksCanvas.height = window.innerHeight * dpr;
+      fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFireworks();
+
+    const fwColors = ["#e33d45", "#2d9b66", "#f5c451", "#ff7582", "#74d6a3", "#fff8e7"];
+
+    function spawnRocket() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      rockets.push({
+        x: w * (0.14 + Math.random() * 0.72),
+        y: h + 12,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: -(8.8 + Math.random() * 3.8),
+        targetY: h * (0.16 + Math.random() * 0.34),
+        color: fwColors[Math.floor(Math.random() * fwColors.length)]
+      });
+    }
+
+    function explodeRocket(r) {
+      const count = 34 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 2.2 + Math.random() * 5.2;
+        sparks.push({
+          x: r.x,
+          y: r.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.016,
+          size: 2.2 + Math.random() * 2.6,
+          color: Math.random() < 0.25 ? "#fff7d6" : r.color
+        });
+      }
+    }
+
+    function loopFireworks() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fwCtx.clearRect(0, 0, w, h);
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.13;
+
+        fwCtx.beginPath();
+        fwCtx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+        fwCtx.fillStyle = r.color;
+        fwCtx.fill();
+
+        if (r.vy >= 0 || r.y <= r.targetY) {
+          explodeRocket(r);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.982;
+        s.vy = s.vy * 0.982 + 0.075;
+        s.alpha -= s.decay;
+
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        fwCtx.globalAlpha = Math.max(0, s.alpha);
+        fwCtx.beginPath();
+        fwCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        fwCtx.fillStyle = s.color;
+        fwCtx.fill();
+      }
+      fwCtx.globalAlpha = 1;
+
+      fwRaf = requestAnimationFrame(loopFireworks);
+    }
+
+    function startCelebration() {
+      hint.classList.add("hidden");
+      shuffleBtn.style.display = "none";
+      birthdayBanner.classList.add("show");
+      fireworksCanvas.classList.add("show");
+
+      spawnRocket();
+      setTimeout(spawnRocket, 240);
+      setTimeout(spawnRocket, 480);
+
+      clearInterval(fwTimer);
+      fwTimer = setInterval(() => {
+        spawnRocket();
+        if (Math.random() < 0.6) setTimeout(spawnRocket, 260);
+      }, 760);
+
+      if (!fwRaf) loopFireworks();
+    }
+
+    function stopCelebration() {
+      clearInterval(fwTimer);
+      fwTimer = null;
+      if (fwRaf) {
+        cancelAnimationFrame(fwRaf);
+        fwRaf = null;
+      }
+      rockets = [];
+      sparks = [];
+      fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      fireworksCanvas.classList.remove("show");
+      birthdayBanner.classList.remove("show");
+      shuffleBtn.style.display = "";
+    }
 
     function getCirclePositions(count = wishes.length) {
       const vw = window.innerWidth;
@@ -740,12 +994,6 @@
       `;
     }
 
-    function updateHintWhenFinished() {
-      if (step === "cranes" && openedSet.size === wishes.length) {
-        hint.textContent = "hết sạch rồi, bấm xem lại từ đầu nếu muốn đọc lại";
-      }
-    }
-
     function unfoldFromCrane(btn, idx, item, color) {
       if (openedSet.has(idx)) return;
       pendingCraneBtn = btn;
@@ -789,7 +1037,9 @@
           btn.classList.add("vanishing");
           setTimeout(() => btn.remove(), 350);
         }
-        updateHintWhenFinished();
+        if (step === "cranes" && openedSet.size === wishes.length) {
+          startCelebration();
+        }
       }, 400);
     }
 
@@ -857,16 +1107,18 @@
       currentColors = [];
       pendingCraneBtn = null;
       pendingCraneIdx = null;
+      stopCelebration();
       unfoldBackdrop.classList.remove("expanded", "show");
       controls.classList.remove("show");
       cranesSky.innerHTML = "";
       giftWrap.classList.remove("opened", "zoomed", "show");
       doorScene.classList.remove("done", "open");
-      hint.classList.remove("bottom-dock");
+      hint.classList.remove("bottom-dock", "hidden");
       hint.textContent = "Ở đây hong gõ, vào luông";
     }
 
     window.addEventListener("resize", () => {
+      resizeFireworks();
       if (step === "cranes" && currentColors.length) {
         buildCranes(currentColors, false);
       }
