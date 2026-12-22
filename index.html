@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cánh cửa Giáng sinh & 8 con hạc giấy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f9f6;
+      --snow: #fffdf9;
+      --pine: #2f5d46;
+      --door-wood: #8f4a3b;
+      --box-red: #b9383c;
+      --box-red-dark: #8e2428;
+      --ribbon-green: #2e6f4e;
+      --tag-paper: #fcf8f0;
+      --tag-gold: #d9b45a;
+      --paper: #fcf8f0;
+      --ink: #24362c;
+      --muted: #5a7064;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.95), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(185, 56, 60, 0.08), transparent 40%),
+        radial-gradient(circle at top, var(--snow), var(--bg));
+      font-family: "Mali", cursive, sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .hint {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      z-index: 30;
+      transition: opacity 0.3s ease;
+    }
+
+    .door-scene {
+      position: relative;
+      width: 240px;
+      height: 360px;
+      perspective: 1200px;
+      cursor: pointer;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+      z-index: 20;
+    }
+
+    .door-frame {
+      position: absolute;
+      inset: 0;
+      padding: 12px;
+      border-radius: 26px 26px 14px 14px;
+      background: var(--pine);
+      box-shadow: 0 22px 48px rgba(31, 66, 49, 0.25);
+    }
+
+    .door-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px 18px 8px 8px;
+      background: #fff6ec;
+      overflow: hidden;
+    }
+
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, #a65c4b, var(--door-wood));
+      border-radius: 18px 18px 8px 8px;
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 18px;
+    }
+
+    .door-leaf::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 2px dashed rgba(255, 248, 235, 0.45);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f0c969;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .door-scene.open .door-leaf { transform: rotateY(-108deg); }
+
+    .door-scene.done {
+      opacity: 0;
+      transform: scale(1.12);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .gift-wrap {
+      position: relative;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transform: scale(0.35);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      z-index: 15;
+    }
+
+    .gift-wrap.show { display: flex; }
+    .gift-wrap.zoomed { transform: scale(1); opacity: 1; }
+
+    .gift-lid {
+      width: 214px;
+      height: 46px;
+      background: var(--box-red-dark);
+      border-radius: 12px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 8px 18px rgba(142, 36, 40, 0.28);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .gift-lid::before,
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      transform: translateX(-50%);
+      background: var(--ribbon-green);
+    }
+
+    .bow {
+      position: absolute;
+      left: 50%;
+      top: -22px;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bow span {
+      width: 38px;
+      height: 26px;
+      border: 5px solid var(--ribbon-green);
+      border-radius: 50%;
+    }
+
+    .gift-body {
+      width: 196px;
+      height: 152px;
+      margin-top: -4px;
+      background: var(--box-red);
+      border-radius: 0 0 18px 18px;
+      position: relative;
+      box-shadow: 0 18px 36px rgba(142, 36, 40, 0.28);
+      transition: transform 0.65s ease 0.15s, opacity 0.55s ease 0.15s;
+    }
+
+    /* Tag tên người nhận treo trên ruy-băng */
+    .gift-tag {
+      position: absolute;
+      right: -36px;
+      top: 26px;
+      transform-origin: 18px -18px;
+      z-index: 6;
+      animation: tagSwing 2.8s ease-in-out infinite;
+    }
+
+    .gift-tag-string {
+      position: absolute;
+      left: 12px;
+      top: -22px;
+      width: 24px;
+      height: 28px;
+      border-top: 3px solid var(--tag-gold);
+      border-left: 3px solid var(--tag-gold);
+      border-radius: 14px 0 0 0;
+      transform: rotate(-16deg);
+    }
+
+    .gift-tag-card {
+      min-width: 118px;
+      padding: 8px 12px 9px 18px;
+      background: var(--tag-paper);
+      border: 1.5px solid var(--tag-gold);
+      border-radius: 6px 14px 14px 6px;
+      box-shadow: 0 8px 18px rgba(36, 54, 44, 0.2);
+      transform: rotate(9deg);
+      position: relative;
+    }
+
+    .gift-tag-card::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--tag-gold);
+    }
+
+    .gift-tag-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--box-red);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .gift-tag-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    @keyframes tagSwing {
+      0%, 100% { transform: rotate(3deg); }
+      50% { transform: rotate(-4deg); }
+    }
+
+    .gift-wrap.opened .gift-lid {
+      transform: translateY(-90px) rotate(-14deg);
+      opacity: 0;
+    }
+
+    .gift-wrap.opened .gift-body {
+      transform: translateY(115px) scale(0.86);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cranes-sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .crane-btn {
+      position: fixed;
+      left: 50%;
+      top: 62%;
+      width: 86px;
+      height: 76px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.35);
+      transition:
+        left 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease;
+      filter: drop-shadow(0 10px 18px rgba(36, 54, 44, 0.18));
+    }
+
+    .crane-btn.flying {
+      opacity: 1;
+      left: var(--tx);
+      top: var(--ty);
+      transform: translate(-50%, -50%) rotate(var(--rot)) scale(1);
+      animation: bob 3.2s ease-in-out var(--delay) infinite;
+    }
+
+    .crane-btn.opened::after {
+      content: "✓";
+      position: absolute;
+      right: 4px;
+      top: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    @keyframes bob {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -10px; }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 42, 33, 0.38);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal.show { display: grid; }
+
+    .note-paper {
+      width: 100%;
+      max-width: 390px;
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 2px solid rgba(47, 93, 70, 0.25);
+      box-shadow: 0 24px 56px rgba(24, 42, 33, 0.28);
+      transform: scaleY(0.12) rotate(-3deg);
+      transform-origin: center;
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .modal.show .note-paper {
+      transform: scaleY(1) rotate(0deg);
+      opacity: 1;
+    }
+
+    .note-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--box-red);
+      margin-bottom: 8px;
+    }
+
+    .note-paper h2 { margin: 0 0 12px; font-size: 22px; }
+    .note-paper p { margin: 0 0 20px; font-size: 18px; line-height: 1.75; white-space: pre-line; }
+
+    .close-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--pine);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      display: none;
+      gap: 8px;
+      z-index: 40;
+    }
+
+    .controls.show { display: flex; }
+
+    .ctrl-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--snow);
+      color: var(--ink);
+      border: 1px solid rgba(47, 93, 70, 0.32);
+      cursor: pointer;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--box-red);
+      color: #fff;
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="hint" id="hint">Chạm vào cánh cửa Giáng sinh để bước vào nhé</div>
+
+    <div class="door-scene" id="doorScene" role="button" tabindex="0" aria-label="Mở cửa">
+      <div class="door-frame">
+        <div class="door-inner">
+          <div class="door-leaf"><div class="knob"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Mở hộp quà">
+      <div class="gift-lid"><div class="bow"><span></span><span></span></div></div>
+      <div class="gift-body">
+        <div class="gift-tag" aria-hidden="true">
+          <div class="gift-tag-string"></div>
+          <div class="gift-tag-card">
+            <span class="gift-tag-label">to:</span>
+            <span class="gift-tag-name">Tăng Hoàng Khải</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="cranes-sky" id="cranesSky"></div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <article class="note-paper">
+      <div class="note-tag" id="noteTag">Hạc giấy #1</div>
+      <h2 id="noteTitle">Lời chúc</h2>
+      <p id="noteBody"></p>
+      <button type="button" class="close-btn" id="closeModal">Gấp giấy lại</button>
+    </article>
+  </div>
+
+  <div class="controls" id="controls">
+    <button type="button" class="ctrl-btn primary" id="shuffleBtn">Xáo màu hạc</button>
+    <button type="button" class="ctrl-btn" id="resetBtn">Xem lại từ đầu</button>
+  </div>
+
+  <script>
+    const wishes = [
+      { title: "Bình yên", text: "Gửi Tăng Hoàng Khải — chúc mùa Giáng sinh này thật ấm áp, ngủ ngon và nhẹ lòng." },
+      { title: "Rực rỡ", text: "Mong mọi dự định bạn đang ấp ủ đều tìm được đúng nhịp để nở hoa." },
+      { title: "Can đảm", text: "Dù có những đoạn dốc hơi mỏi chân, chúc bạn vẫn giữ được sự kiên nhẫn của riêng mình." },
+      { title: "Sức khoẻ", text: "Nhớ ăn đủ bữa, uống đủ nước và chừa cho bản thân những khoảng nghỉ thật sự." },
+      { title: "Tri kỷ", text: "Cảm ơn vì đã xuất hiện trong một đoạn đường rất đáng nhớ." },
+      { title: "May mắn", text: "Chúc vài điều nhỏ xinh bất ngờ ghé qua đúng lúc bạn cần nhất." },
+      { title: "Tự do", text: "Mong bạn luôn có đủ không gian để làm điều mình thích mà không phải gồng mình." },
+      { title: "Gửi lại", text: "Hạc giấy bay đi rồi, nếu cần thêm một lời chúc nào nữa thì cứ mở lại nhé." }
+    ];
+
+    const positions = [
+      { tx: "18%", ty: "22%", rot: "-10deg", delay: "0s" },
+      { tx: "40%", ty: "16%", rot: "7deg",  delay: "0.3s" },
+      { tx: "62%", ty: "17%", rot: "-6deg", delay: "0.6s" },
+      { tx: "82%", ty: "24%", rot: "11deg", delay: "0.2s" },
+      { tx: "16%", ty: "54%", rot: "8deg",  delay: "0.5s" },
+      { tx: "38%", ty: "48%", rot: "-8deg", delay: "0.1s" },
+      { tx: "64%", ty: "49%", rot: "9deg",  delay: "0.4s" },
+      { tx: "84%", ty: "56%", rot: "-11deg",delay: "0.7s" }
+    ];
+
+    const palette = [
+      { name: "Đỏ",         fill: "#d6454b", stroke: "#7a1f24", accent: "#f4b6b8" },
+      { name: "Xanh lá",    fill: "#4a8f6a", stroke: "#224a35", accent: "#bfe3cf" },
+      { name: "Trắng",      fill: "#fffdf8", stroke: "#6c7a72", accent: "#d9b45a" },
+      { name: "Xanh dương", fill: "#6ea8d6", stroke: "#2c5475", accent: "#cfe6f7" },
+      { name: "Vàng",       fill: "#f0c45a", stroke: "#876318", accent: "#fff1c2" }
+    ];
+
+    const doorScene = document.getElementById("doorScene");
+    const giftWrap = document.getElementById("giftWrap");
+    const cranesSky = document.getElementById("cranesSky");
+    const hint = document.getElementById("hint");
+    const modal = document.getElementById("modal");
+    const noteTag = document.getElementById("noteTag");
+    const noteTitle = document.getElementById("noteTitle");
+    const noteBody = document.getElementById("noteBody");
+    const closeModal = document.getElementById("closeModal");
+    const controls = document.getElementById("controls");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let step = "door";
+    const openedSet = new Set();
+
+    function pickShuffledColors() {
+      const result = [];
+      let prev = -1;
+      for (let i = 0; i < wishes.length; i++) {
+        const candidates = palette.map((_, idx) => idx).filter((idx) => idx !== prev);
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        result.push(palette[chosen]);
+        prev = chosen;
+      }
+      return result;
+    }
+
+    function craneSvg(color) {
+      return `<svg viewBox="0 0 100 86" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 46 L38 38 L56 12 L52 40 L92 34 L62 56 L70 76 L44 60 L20 68 L30 50 Z" fill="${color.fill}" stroke="${color.stroke}" stroke-width="2.6" stroke-linejoin="round"/><path d="M38 38 L52 40 L62 56" stroke="${color.accent}" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+    }
+
+    function buildCranes(colors = pickShuffledColors()) {
+      cranesSky.innerHTML = "";
+      wishes.forEach((item, idx) => {
+        const pos = positions[idx];
+        const color = colors[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "crane-btn" + (openedSet.has(idx) ? " opened" : "");
+        btn.style.setProperty("--tx", pos.tx);
+        btn.style.setProperty("--ty", pos.ty);
+        btn.style.setProperty("--rot", pos.rot);
+        btn.style.setProperty("--delay", pos.delay);
+        btn.innerHTML = craneSvg(color);
+        btn.setAttribute("aria-label", `Mở hạc giấy số ${idx + 1} (${color.name})`);
+        btn.addEventListener("click", () => {
+          openedSet.add(idx);
+          btn.classList.add("opened");
+          noteTag.textContent = `Hạc giấy #${idx + 1} / 8 · ${color.name}`;
+          noteTitle.textContent = item.title;
+          noteBody.textContent = item.text;
+          modal.classList.add("show");
+        });
+        cranesSky.appendChild(btn);
+        requestAnimationFrame(() => requestAnimationFrame(() => btn.classList.add("flying")));
+      });
+    }
+
+    function openDoor() {
+      if (step !== "door") return;
+      step = "gift";
+      doorScene.classList.add("open");
+      hint.textContent = "Đang mở cửa...";
+      setTimeout(() => {
+        doorScene.classList.add("done");
+        giftWrap.classList.add("show");
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          giftWrap.classList.add("zoomed");
+          hint.textContent = "Chạm vào hộp quà để mở ra";
+        }));
+      }, 650);
+    }
+
+    function openGift() {
+      if (step !== "gift") return;
+      step = "cranes";
+      giftWrap.classList.add("opened");
+      hint.textContent = "8 con hạc giấy bay lên rồi — bấm từng con để đọc lời chúc";
+      controls.classList.add("show");
+      setTimeout(() => {
+        giftWrap.classList.remove("show");
+        buildCranes(pickShuffledColors());
+      }, 360);
+    }
+
+    function resetAll() {
+      step = "door";
+      openedSet.clear();
+      modal.classList.remove("show");
+      controls.classList.remove("show");
+      cranesSky.innerHTML = "";
+      giftWrap.classList.remove("opened", "zoomed", "show");
+      doorScene.classList.remove("done", "open");
+      hint.textContent = "Chạm vào cánh cửa Giáng sinh để bước vào nhé";
+    }
+
+    doorScene.addEventListener("click", openDoor);
+    giftWrap.addEventListener("click", openGift);
+    shuffleBtn.addEventListener("click", () => buildCranes(pickShuffledColors()));
+    closeModal.addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+    resetBtn.addEventListener("click", resetAll);
+  </script>
+</body>
+</html>
