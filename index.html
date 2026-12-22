@@ -224,7 +224,6 @@
       opacity: 0;
     }
 
-    /* Tag kiểu thẻ treo trắng vát góc + dây quai sẫm màu */
     .gift-tag {
       position: absolute;
       right: -8px;
@@ -470,7 +469,7 @@
       pointer-events: none;
       z-index: 32;
       opacity: 0;
-      transform: scale(0.84) translateY(24px);
+      transform: scale(0.86) translateY(20px);
       transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.2, 1.2, 0.3, 1);
     }
 
@@ -484,7 +483,7 @@
       width: min(860px, 96vw);
       height: auto;
       overflow: visible;
-      filter: drop-shadow(0 18px 28px rgba(24, 38, 30, 0.22));
+      filter: drop-shadow(0 18px 26px rgba(24, 38, 30, 0.2));
     }
 
     .balloon-letter {
@@ -494,8 +493,8 @@
     }
 
     @keyframes balloonFloat {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-7px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
     }
 
     .controls {
@@ -658,21 +657,42 @@
   <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
 
   <div class="birthday-banner" id="birthdayBanner" aria-live="polite">
-    <svg class="balloon-banner-svg" id="balloonBannerSvg" viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="balloon-banner-svg" id="balloonBannerSvg" viewBox="0 0 920 380" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="foilRed" cx="35%" cy="28%" r="72%">
-          <stop offset="0%" stop-color="#ff8c92"/>
-          <stop offset="45%" stop-color="#d92b35"/>
-          <stop offset="100%" stop-color="#7c1017"/>
-        </radialGradient>
-        <radialGradient id="foilGreen" cx="35%" cy="28%" r="72%">
-          <stop offset="0%" stop-color="#8ae0b2"/>
-          <stop offset="45%" stop-color="#248558"/>
-          <stop offset="100%" stop-color="#11462d"/>
-        </radialGradient>
+        <filter id="balloonPuffRed" x="-25%" y="-25%" width="150%" height="150%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="dilated"/>
+          <feGaussianBlur in="dilated" stdDeviation="6" result="blurred"/>
+          <feSpecularLighting in="blurred" surfaceScale="6" specularConstant="0.85" specularExponent="18" lighting-color="#ffd2d6" result="spec">
+            <fePointLight x="420" y="30" z="190"/>
+          </feSpecularLighting>
+          <feComponentTransfer in="dilated" result="redMask">
+            <feFuncR type="discrete" tableValues="0.83"/>
+            <feFuncG type="discrete" tableValues="0.18"/>
+            <feFuncB type="discrete" tableValues="0.23"/>
+          </feComponentTransfer>
+          <feComposite in="redMask" in2="spec" operator="arithmetic" k1="0" k2="1" k3="0.72" k4="0" result="shaded"/>
+          <feMerge>
+            <feMergeNode in="shaded"/>
+          </feMerge>
+        </filter>
+
+        <filter id="balloonPuffGreen" x="-25%" y="-25%" width="150%" height="150%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="dilated"/>
+          <feGaussianBlur in="dilated" stdDeviation="6" result="blurred"/>
+          <feSpecularLighting in="blurred" surfaceScale="6" specularConstant="0.85" specularExponent="18" lighting-color="#c8f7de" result="spec">
+            <fePointLight x="420" y="30" z="190"/>
+          </feSpecularLighting>
+          <feComponentTransfer in="dilated" result="greenMask">
+            <feFuncR type="discrete" tableValues="0.15"/>
+            <feFuncG type="discrete" tableValues="0.56"/>
+            <feFuncB type="discrete" tableValues="0.37"/>
+          </feComponentTransfer>
+          <feComposite in="greenMask" in2="spec" operator="arithmetic" k1="0" k2="1" k3="0.72" k4="0" result="shaded"/>
+          <feMerge>
+            <feMergeNode in="shaded"/>
+          </feMerge>
+        </filter>
       </defs>
-      <path d="M160 72 Q460 156 760 72" stroke="rgba(47,93,70,0.28)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
-      <path d="M75 188 Q460 288 845 188" stroke="rgba(185,56,60,0.26)" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
       <g id="balloonLettersGroup"></g>
     </svg>
   </div>
@@ -786,8 +806,8 @@
 
     function renderBalloonBanner() {
       const rows = [
-        { text: "HAPPY",    startX: 215, endX: 705, baseY: 88,  curve: 46, scale: 1.04 },
-        { text: "BIRTHDAY", startX: 115, endX: 805, baseY: 204, curve: 54, scale: 0.96 }
+        { text: "HAPPY",    startX: 275, endX: 645, baseY: 108, curve: 32, scale: 1.08 },
+        { text: "BIRTHDAY", startX: 195, endX: 725, baseY: 224, curve: 38, scale: 1.02 }
       ];
 
       let colorToggle = 0;
@@ -801,22 +821,19 @@
           const x = row.startX + (row.endX - row.startX) * t;
           const arch = 4 * t * (1 - t) * row.curve;
           const y = row.baseY + arch;
-          const tilt = (t - 0.5) * 24;
-          const fill = colorToggle % 2 === 0 ? "url(#foilRed)" : "url(#foilGreen)";
-          const stroke = colorToggle % 2 === 0 ? "#690c12" : "#0e3b26";
+          const tilt = (t - 0.5) * 18;
+          const isRed = colorToggle % 2 === 0;
+          const filterUrl = isRed ? "url(#balloonPuffRed)" : "url(#balloonPuffGreen)";
           colorToggle++;
 
-          const delay = ((rIdx * 5 + i) * 0.16).toFixed(2);
+          const delay = ((rIdx * 5 + i) * 0.14).toFixed(2);
           parts.push(`
             <g class="balloon-letter" style="animation-delay:${delay}s">
-              <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${row.scale})">
-                <ellipse cx="0" cy="-34" rx="5" ry="4" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
-                <text x="0" y="18" text-anchor="middle"
+              <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${row.scale})" filter="${filterUrl}">
+                <text x="0" y="22" text-anchor="middle"
                   font-family="'Mali', cursive, sans-serif"
-                  font-weight="700" font-size="68"
-                  fill="${fill}" stroke="${stroke}" stroke-width="7.5"
-                  stroke-linejoin="round" paint-order="stroke">${ch}</text>
-                <path d="M-12 -14 Q-16 -2 -9 10" stroke="rgba(255,255,255,0.68)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+                  font-weight="700" font-size="82"
+                  fill="#ffffff">${ch}</text>
               </g>
             </g>
           `);
