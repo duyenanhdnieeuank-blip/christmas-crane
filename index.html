@@ -626,32 +626,24 @@
           <path d="M62 152 C60 152 58 154 58 156 L62 320 C62 325 66 328 71 328 L229 328 C234 328 238 325 238 320 L242 156 C242 154 240 152 238 152 Z" fill="url(#boxRedBody)"/>
           <path d="M60 156 L240 156 L240 176 L60 176 Z" fill="#6b1115" opacity="0.35"/>
 
-          <!-- Ruy băng xanh lá dọc -->
+          <!-- Ruy băng xanh lá dọc (đã bỏ zigzag) -->
           <path d="M134 152 L166 152 L168 328 L132 328 Z" fill="#2c6b4d"/>
-
-          <!-- Dải ruy băng xoắn zigzag xanh lá -->
-          <path d="M114 148
-                   C96 160 128 174 102 186
-                   C82 196 122 212 94 226
-                   C78 234 118 250 96 266
-                   C84 275 110 290 102 308"
-                stroke="#2c6b4d" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </g>
 
         <g class="gift-lid-group">
-          <!-- Nơ nét cọ xanh lá mềm mại theo ảnh mẫu -->
-          <path d="M150 134
-                   C120 124 72 68 100 48
-                   C124 32 146 98 150 134
-                   C160 88 214 54 228 84
-                   C240 110 184 128 150 134
-                   C130 102 148 54 176 58
-                   C198 62 176 116 150 134
-                   C106 142 62 144 64 156
-                   C66 166 116 148 150 134
-                   C182 130 226 138 220 148
-                   C214 158 176 142 150 134 Z"
-                stroke="#2c6b4d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="#2c6b4d"/>
+          <!-- Nơ nét cọ rỗng ruột có lỗ bên trong giống ảnh mẫu -->
+          <g stroke="#2c6b4d" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- Vòng nơ trái lớn có lỗ -->
+            <path d="M148 134 C118 118 76 62 104 42 C132 24 146 86 150 132" stroke-width="11"/>
+            <!-- Vòng nơ phải lớn có lỗ -->
+            <path d="M152 132 C178 96 226 68 234 96 C242 122 190 132 152 134" stroke-width="11"/>
+            <!-- Vòng nơ phụ nhỏ bên phải -->
+            <path d="M156 128 C172 90 198 76 206 94 C214 112 182 126 156 132" stroke-width="9"/>
+            <!-- Dải quàng trái ngang nắp -->
+            <path d="M146 134 C110 138 72 136 74 148 C76 158 116 146 148 136" stroke-width="9.5"/>
+            <!-- Dải quàng phải ngang nắp -->
+            <path d="M154 134 C188 136 224 136 222 146 C220 156 184 144 152 136" stroke-width="9.5"/>
+          </g>
 
           <!-- Nắp hộp đỏ -->
           <rect x="44" y="122" width="212" height="36" rx="7" fill="url(#lidRedBody)"/>
