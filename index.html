@@ -55,7 +55,20 @@
       color: var(--muted);
       text-align: center;
       z-index: 30;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.3s ease, bottom 0.35s ease;
+    }
+
+    .hint.bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 260px);
+      max-width: 420px;
+      text-align: left;
+      font-size: 15.5px;
+      line-height: 1.35;
+      pointer-events: none;
     }
 
     .door-scene {
@@ -119,7 +132,6 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
-    /* Vòng nguyệt quế treo trước cửa */
     .wreath {
       position: absolute;
       left: 50%;
@@ -146,9 +158,7 @@
       50% { transform: translateX(-50%) rotate(2.5deg); }
     }
 
-    .door-scene.open .door-leaf {
-      transform: rotateY(-108deg);
-    }
+    .door-scene.open .door-leaf { transform: rotateY(-108deg); }
 
     .door-scene.open .wreath {
       opacity: 0;
@@ -162,14 +172,13 @@
       position: absolute;
     }
 
-    /* Hộp quà isometric 3D */
     .gift-wrap {
       position: relative;
       display: none;
       align-items: center;
       justify-content: center;
-      width: 280px;
-      height: 310px;
+      width: 290px;
+      height: 330px;
       cursor: pointer;
       transform: scale(0.35);
       opacity: 0;
@@ -180,67 +189,53 @@
     .gift-wrap.show { display: flex; }
     .gift-wrap.zoomed { transform: scale(1); opacity: 1; }
 
-    .gift-iso-svg {
+    .gift-classic-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 20px 30px rgba(36, 54, 44, 0.22));
+      filter: drop-shadow(0 20px 30px rgba(36, 54, 44, 0.24));
     }
 
     .gift-lid-group {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      transform-origin: 140px 105px;
+      transform-origin: 145px 96px;
     }
 
     .gift-base-group {
       transition: transform 0.65s ease 0.12s, opacity 0.5s ease 0.12s;
-      transform-origin: 140px 210px;
+      transform-origin: 145px 225px;
     }
 
     .gift-wrap.opened .gift-lid-group {
-      transform: translateY(-95px) rotate(-10deg);
+      transform: translateY(-96px) rotate(-8deg);
       opacity: 0;
     }
 
     .gift-wrap.opened .gift-base-group {
-      transform: translateY(110px) scale(0.88);
+      transform: translateY(112px) scale(0.88);
       opacity: 0;
     }
 
     .gift-tag {
       position: absolute;
-      right: -18px;
-      top: 158px;
-      transform-origin: 18px -18px;
+      right: 12px;
+      top: 170px;
+      transform-origin: 24px -18px;
       z-index: 6;
       animation: tagSwing 2.8s ease-in-out infinite;
       transition: opacity 0.35s ease;
     }
 
-    .gift-wrap.opened .gift-tag {
-      opacity: 0;
-    }
-
-    .gift-tag-string {
-      position: absolute;
-      left: 12px;
-      top: -22px;
-      width: 24px;
-      height: 28px;
-      border-top: 3px solid var(--tag-gold);
-      border-left: 3px solid var(--tag-gold);
-      border-radius: 14px 0 0 0;
-      transform: rotate(-16deg);
-    }
+    .gift-wrap.opened .gift-tag { opacity: 0; }
 
     .gift-tag-card {
       min-width: 118px;
       padding: 8px 12px 9px 18px;
-      background: var(--tag-paper);
-      border: 1.5px solid var(--tag-gold);
+      background: linear-gradient(180deg, #ffe299, #f2b749);
+      border: 1.5px solid #b57718;
       border-radius: 6px 14px 14px 6px;
-      box-shadow: 0 8px 18px rgba(36, 54, 44, 0.2);
-      transform: rotate(9deg);
+      box-shadow: 0 8px 18px rgba(36, 54, 44, 0.24);
+      transform: rotate(7deg);
       position: relative;
     }
 
@@ -253,15 +248,15 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--bg);
-      border: 1.5px solid var(--tag-gold);
+      background: #8e1e26;
+      border: 1.5px solid #fff2c4;
     }
 
     .gift-tag-label {
       display: block;
       font-size: 11px;
       font-weight: 700;
-      color: #b9383c;
+      color: #7c1820;
       line-height: 1;
       margin-bottom: 2px;
     }
@@ -270,7 +265,7 @@
       display: block;
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--ink);
+      color: #241612;
       white-space: nowrap;
     }
 
@@ -419,11 +414,20 @@
       color: #fff;
       border-color: transparent;
     }
+
+    @media (max-width: 600px) {
+      .hint.bottom-dock {
+        bottom: 62px;
+        left: 50%;
+        width: calc(100% - 32px);
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
   <main class="app">
-    <div class="hint" id="hint">Chạm vào cánh cửa Giáng sinh để bước vào nhé</div>
+    <div class="hint" id="hint">Ở đây hong gõ, vào luông</div>
 
     <div class="door-scene" id="doorScene" role="button" tabindex="0" aria-label="Mở cửa">
       <div class="door-frame">
@@ -431,48 +435,32 @@
           <div class="door-leaf">
             <div class="wreath" aria-hidden="true">
               <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Dây treo trên đỉnh -->
                 <path d="M110 2 L110 24" stroke="#d93238" stroke-width="5" stroke-linecap="round"/>
-
-                <!-- Vòng lá xanh bo sóng mềm kiểu màu nước -->
                 <circle cx="110" cy="122" r="74" stroke="#188055" stroke-width="34" stroke-dasharray="13 7" stroke-linecap="round"/>
                 <circle cx="110" cy="122" r="72" stroke="#239b68" stroke-width="24" stroke-dasharray="15 8" stroke-linecap="round" opacity="0.88"/>
-
-                <!-- Dải sọc đỏ - trắng quấn vòng nguyệt quế -->
                 <g stroke-linecap="round">
                   <path d="M158 58 L178 76 L166 90 L146 72 Z" fill="#e6353a"/>
                   <path d="M164 64 L172 71 M154 74 L162 81" stroke="#fff9f2" stroke-width="5"/>
-
                   <path d="M188 124 L198 152 L176 160 L166 132 Z" fill="#e6353a"/>
                   <path d="M191 134 L173 141 M195 145 L177 152" stroke="#fff9f2" stroke-width="5"/>
-
                   <path d="M138 188 L112 198 L104 176 L130 166 Z" fill="#e6353a"/>
                   <path d="M128 191 L120 173 M117 195 L109 177" stroke="#fff9f2" stroke-width="5"/>
-
                   <path d="M40 144 L62 126 L76 144 L54 162 Z" fill="#e6353a"/>
                   <path d="M48 139 L61 155 M56 132 L69 148" stroke="#fff9f2" stroke-width="5"/>
-
                   <path d="M58 76 L80 58 L94 74 L72 92 Z" fill="#e6353a"/>
                   <path d="M66 70 L80 86 M74 64 L88 80" stroke="#fff9f2" stroke-width="5"/>
                 </g>
-
-                <!-- Quả châu đỏ, chấm vàng, ngôi sao trắng & kẹo gậy -->
                 <circle cx="64" cy="112" r="9.5" fill="#e6353a"/>
                 <circle cx="152" cy="176" r="9.5" fill="#e6353a"/>
                 <circle cx="174" cy="108" r="7.5" fill="#f3c637"/>
                 <circle cx="76" cy="172" r="7" fill="#f3c637"/>
                 <circle cx="136" cy="54" r="6" fill="#f3c637"/>
-
                 <path d="M50 132 L52.5 137.5 L58.5 138 L54 142 L55.3 148 L50 144.8 L44.7 148 L46 142 L41.5 138 L47.5 137.5 Z" fill="#fffdf9"/>
                 <path d="M174 134 L176 138.5 L181 139 L177.2 142.3 L178.4 147.2 L174 144.5 L169.6 147.2 L170.8 142.3 L167 139 L172 138.5 Z" fill="#fffdf9"/>
-
-                <!-- Kẹo gậy nhỏ -->
                 <path d="M156 112 L144 126 A6 6 0 0 1 135 118 L142 110" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
                 <path d="M154 114 L146 124" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
                 <path d="M88 158 L100 146 A6 6 0 0 1 108 154 L100 162" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
                 <path d="M90 156 L98 148" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
-
-                <!-- Nơ đỏ lớn trên đỉnh vòng nguyệt quế -->
                 <g>
                   <path d="M110 56 L72 114 L94 118 L110 74 Z" fill="#c7222b"/>
                   <path d="M110 56 L148 114 L126 118 L110 74 Z" fill="#b01b23"/>
@@ -489,37 +477,50 @@
     </div>
 
     <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Mở hộp quà">
-      <svg class="gift-iso-svg" viewBox="0 0 280 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="gift-classic-svg" viewBox="0 0 290 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="boxRedGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c92931"/>
+            <stop offset="55%" stop-color="#8c171f"/>
+            <stop offset="100%" stop-color="#4d090e"/>
+          </linearGradient>
+          <linearGradient id="lidRedGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e33d45"/>
+            <stop offset="65%" stop-color="#a81d25"/>
+            <stop offset="100%" stop-color="#690e14"/>
+          </linearGradient>
+          <linearGradient id="bowGreenGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#74c69d"/>
+            <stop offset="50%" stop-color="#2d6a4f"/>
+            <stop offset="100%" stop-color="#153b2b"/>
+          </linearGradient>
+        </defs>
+
         <g class="gift-base-group">
-          <polygon points="48,144 140,192 140,282 48,234" fill="#c92d34" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="140,192 232,144 232,234 140,282" fill="#9e1e26" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="82,162 106,174 106,264 82,252" fill="#2e6f4e"/>
-          <polygon points="82,162 92,167 92,257 82,252" fill="#1e4d35" opacity="0.55"/>
-          <polygon points="174,174 198,162 198,252 174,264" fill="#245c40"/>
-          <polygon points="188,167 198,162 198,252 188,257" fill="#163b28" opacity="0.45"/>
-          <polygon points="48,144 140,192 232,144 232,158 140,206 48,158" fill="#591217" opacity="0.35"/>
+          <rect x="42" y="138" width="206" height="164" rx="8" fill="url(#boxRedGrad)"/>
+          <path d="M42 138 L248 138 L248 164 L42 164 Z" fill="#2c0508" opacity="0.48"/>
+          <rect x="128" y="138" width="34" height="164" fill="#255c43"/>
+          <rect x="145" y="138" width="17" height="164" fill="#173d2c" opacity="0.55"/>
+          <path d="M196 138 C218 156 176 174 202 194 C228 214 182 232 206 254 C222 268 202 286 214 298" stroke="#2d6a4f" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M214 138 C236 158 204 180 228 202 C248 220 218 242 236 264" stroke="#1d4d38" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M198 136 Q204 156 196 176" stroke="#e6b345" stroke-width="3.2" fill="none"/>
         </g>
 
         <g class="gift-lid-group">
-          <polygon points="140,56 248,112 140,168 32,112" fill="#de3b42" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="32,112 140,168 140,194 32,138" fill="#bd272e" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="140,168 248,112 248,138 140,194" fill="#8f1a22" stroke="#4d1418" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="72,91 96,79 204,135 180,147" fill="#3a845e"/>
-          <polygon points="184,79 208,91 100,147 76,135" fill="#2b6b4b"/>
-          <polygon points="74,134 100,147 100,173 74,160" fill="#2e6f4e"/>
-          <polygon points="180,147 206,134 206,160 180,173" fill="#205239"/>
-          <path d="M134,110 C100,56 54,54 58,86 C62,112 104,118 134,114 Z" fill="#3b855f" stroke="#4d1418" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M134,112 C104,88 74,88 74,104 C96,112 118,114 134,113 Z" fill="#88c7a5"/>
-          <path d="M146,110 C180,56 226,54 222,86 C218,112 176,118 146,114 Z" fill="#2a6848" stroke="#4d1418" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M146,112 C176,88 206,88 206,104 C184,112 162,114 146,113 Z" fill="#63ab84"/>
-          <polygon points="140,94 163,106 140,118 117,106" fill="#66b38b" stroke="#4d1418" stroke-width="2.2" stroke-linejoin="round"/>
-          <polygon points="117,106 140,118 140,138 117,126" fill="#337553" stroke="#4d1418" stroke-width="2.2" stroke-linejoin="round"/>
-          <polygon points="140,118 163,106 163,126 140,138" fill="#1f4e37" stroke="#4d1418" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="30" y="96" width="230" height="46" rx="10" fill="url(#lidRedGrad)"/>
+          <rect x="128" y="96" width="34" height="46" fill="#2d6a4f"/>
+          <g>
+            <path d="M145 96 C92 98 52 72 68 50 C82 32 122 64 145 96 Z" fill="url(#bowGreenGrad)"/>
+            <path d="M145 96 C198 98 238 72 222 50 C208 32 168 64 145 96 Z" fill="url(#bowGreenGrad)"/>
+            <path d="M145 96 C104 72 78 34 106 24 C128 16 142 58 145 96 Z" fill="#40916c"/>
+            <path d="M145 96 C186 72 212 34 184 24 C162 16 148 58 145 96 Z" fill="#52b788"/>
+            <path d="M145 96 C126 52 132 16 145 16 C158 16 164 52 145 96 Z" fill="#74c69d"/>
+            <ellipse cx="145" cy="92" rx="22" ry="14" fill="#1b4332" stroke="#f2c96b" stroke-width="2"/>
+          </g>
         </g>
       </svg>
 
       <div class="gift-tag" aria-hidden="true">
-        <div class="gift-tag-string"></div>
         <div class="gift-tag-card">
           <span class="gift-tag-label">to:</span>
           <span class="gift-tag-name">Tăng Hoàng Khải</span>
@@ -662,7 +663,8 @@
       if (step !== "gift") return;
       step = "cranes";
       giftWrap.classList.add("opened");
-      hint.textContent = "8 con hạc giấy bay lên rồi — bấm từng con để đọc lời chúc";
+      hint.textContent = "chắc là nên bấm vô từng con đó";
+      hint.classList.add("bottom-dock");
       controls.classList.add("show");
       setTimeout(() => {
         giftWrap.classList.remove("show");
@@ -678,7 +680,8 @@
       cranesSky.innerHTML = "";
       giftWrap.classList.remove("opened", "zoomed", "show");
       doorScene.classList.remove("done", "open");
-      hint.textContent = "Chạm vào cánh cửa Giáng sinh để bước vào nhé";
+      hint.classList.remove("bottom-dock");
+      hint.textContent = "Ở đây hong gõ, vào luông";
     }
 
     doorScene.addEventListener("click", openDoor);
