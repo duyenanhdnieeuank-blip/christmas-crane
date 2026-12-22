@@ -79,74 +79,41 @@
       pointer-events: none;
     }
 
+    /* Cửa có cột & vòm cửa sổ trên, giữ tông nâu + vòng nguyệt quế */
     .door-scene {
       position: relative;
-      width: 248px;
-      height: 376px;
-      padding-top: 22px;
+      width: 288px;
+      height: 396px;
       perspective: 1200px;
       cursor: pointer;
       transition: opacity 0.5s ease, transform 0.6s ease;
       z-index: 20;
     }
 
-    .door-frame {
+    .door-arch-svg {
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 12px;
-      border-radius: 26px 26px 14px 14px;
-      background: var(--pine);
-      box-shadow: 0 22px 48px rgba(31, 66, 49, 0.25);
-    }
-
-    .door-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 18px 18px 8px 8px;
-      background: #fff6ec;
       overflow: visible;
+      filter: drop-shadow(0 20px 36px rgba(31, 44, 36, 0.2));
     }
 
-    .door-leaf {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(165deg, #a65c4b, var(--door-wood));
-      border-radius: 18px 18px 8px 8px;
-      transform-origin: left center;
+    .door-leaf-group {
+      transform-origin: 54px 245px;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 18px;
     }
 
-    .door-leaf::before {
-      content: "";
-      position: absolute;
-      inset: 18px;
-      border: 2px dashed rgba(255, 248, 235, 0.45);
-      border-radius: 12px;
-      pointer-events: none;
-    }
-
-    .knob {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #f0c969;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    .door-scene.open .door-leaf-group {
+      transform: matrix3d(0.26, 0, -0.96, 0.0005, 0, 1.04, 0, 0, 0.96, 0, 0.26, 0, 0, 0, 0, 1);
     }
 
     .wreath {
       position: absolute;
       left: 50%;
-      top: 22px;
+      top: 126px;
       transform: translateX(-50%);
-      width: 158px;
-      height: 158px;
+      width: 122px;
+      height: 122px;
       transform-origin: 50% 10px;
       pointer-events: none;
       z-index: 4;
@@ -166,8 +133,6 @@
       50% { transform: translateX(-50%) rotate(2.5deg); }
     }
 
-    .door-scene.open .door-leaf { transform: rotateY(-108deg); }
-
     .door-scene.open .wreath {
       opacity: 0;
       transform: translateX(-50%) translateY(-18px) rotate(-14deg) scale(0.88);
@@ -180,13 +145,15 @@
       position: absolute;
     }
 
+    /* Hộp quà: tăng chiều ngang, rút ngắn chiều cao, góc vuông sắc nét */
     .gift-wrap {
       position: relative;
       display: none;
       align-items: center;
       justify-content: center;
-      width: 310px;
-      height: 360px;
+      width: 290px;
+      height: 362px;
+      flex-shrink: 0;
       cursor: pointer;
       transform: scale(0.35);
       opacity: 0;
@@ -206,29 +173,29 @@
 
     .gift-lid-group {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      transform-origin: 150px 136px;
+      transform-origin: 440px 420px;
     }
 
     .gift-base-group {
       transition: transform 0.65s ease 0.12s, opacity 0.5s ease 0.12s;
-      transform-origin: 150px 245px;
+      transform-origin: 440px 815px;
     }
 
     .gift-wrap.opened .gift-lid-group {
-      transform: translateY(-96px) rotate(-8deg);
+      transform: translateY(-300px) rotate(-8deg);
       opacity: 0;
     }
 
     .gift-wrap.opened .gift-base-group {
-      transform: translateY(112px) scale(0.88);
+      transform: translateY(350px) scale(0.88);
       opacity: 0;
     }
 
     .gift-tag {
       position: absolute;
-      right: 4px;
-      top: 178px;
-      width: 120px;
+      left: 176px;
+      top: 156px;
+      width: 118px;
       transform-origin: 58px 8px;
       z-index: 6;
       animation: tagSwing 2.9s ease-in-out infinite;
@@ -249,7 +216,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 48px;
+      top: 51px;
       padding: 0 8px;
       text-align: center;
       pointer-events: none;
@@ -562,92 +529,172 @@
     <div class="hint" id="hint">Ở đây hong gõ, vào luông</div>
 
     <div class="door-scene" id="doorScene" role="button" tabindex="0" aria-label="Mở cửa">
-      <div class="door-frame">
-        <div class="door-inner">
-          <div class="door-leaf">
-            <div class="wreath" aria-hidden="true">
-              <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M110 2 L110 24" stroke="#d93238" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="110" cy="122" r="74" stroke="#188055" stroke-width="34" stroke-dasharray="13 7" stroke-linecap="round"/>
-                <circle cx="110" cy="122" r="72" stroke="#239b68" stroke-width="24" stroke-dasharray="15 8" stroke-linecap="round" opacity="0.88"/>
-                <g stroke-linecap="round">
-                  <path d="M158 58 L178 76 L166 90 L146 72 Z" fill="#e6353a"/>
-                  <path d="M164 64 L172 71 M154 74 L162 81" stroke="#fff9f2" stroke-width="5"/>
-                  <path d="M188 124 L198 152 L176 160 L166 132 Z" fill="#e6353a"/>
-                  <path d="M191 134 L173 141 M195 145 L177 152" stroke="#fff9f2" stroke-width="5"/>
-                  <path d="M138 188 L112 198 L104 176 L130 166 Z" fill="#e6353a"/>
-                  <path d="M128 191 L120 173 M117 195 L109 177" stroke="#fff9f2" stroke-width="5"/>
-                  <path d="M40 144 L62 126 L76 144 L54 162 Z" fill="#e6353a"/>
-                  <path d="M48 139 L61 155 M56 132 L69 148" stroke="#fff9f2" stroke-width="5"/>
-                  <path d="M58 76 L80 58 L94 74 L72 92 Z" fill="#e6353a"/>
-                  <path d="M66 70 L80 86 M74 64 L88 80" stroke="#fff9f2" stroke-width="5"/>
-                </g>
-                <circle cx="64" cy="112" r="9.5" fill="#e6353a"/>
-                <circle cx="152" cy="176" r="9.5" fill="#e6353a"/>
-                <circle cx="174" cy="108" r="7.5" fill="#f3c637"/>
-                <circle cx="76" cy="172" r="7" fill="#f3c637"/>
-                <circle cx="136" cy="54" r="6" fill="#f3c637"/>
-                <path d="M50 132 L52.5 137.5 L58.5 138 L54 142 L55.3 148 L50 144.8 L44.7 148 L46 142 L41.5 138 L47.5 137.5 Z" fill="#fffdf9"/>
-                <path d="M174 134 L176 138.5 L181 139 L177.2 142.3 L178.4 147.2 L174 144.5 L169.6 147.2 L170.8 142.3 L167 139 L172 138.5 Z" fill="#fffdf9"/>
-                <path d="M156 112 L144 126 A6 6 0 0 1 135 118 L142 110" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
-                <path d="M154 114 L146 124" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
-                <path d="M88 158 L100 146 A6 6 0 0 1 108 154 L100 162" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
-                <path d="M90 156 L98 148" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
-                <g>
-                  <path d="M110 56 L72 114 L94 118 L110 74 Z" fill="#c7222b"/>
-                  <path d="M110 56 L148 114 L126 118 L110 74 Z" fill="#b01b23"/>
-                  <path d="M106 54 C74 22 36 32 48 64 C56 84 86 74 106 60 Z" fill="#e6353a"/>
-                  <path d="M114 54 C146 22 184 32 172 64 C164 84 134 74 114 60 Z" fill="#d32730"/>
-                  <rect x="99" y="46" width="22" height="22" rx="7" fill="#f03f46"/>
-                </g>
-              </svg>
-            </div>
-            <div class="knob"></div>
-          </div>
-        </div>
+      <svg class="door-arch-svg" viewBox="0 0 288 396" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="brownDoorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a85e4b"/>
+            <stop offset="100%" stop-color="#7c3e30"/>
+          </linearGradient>
+          <linearGradient id="pillarCreamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7efe3"/>
+            <stop offset="100%" stop-color="#e3d5c3"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Nền trong khung cửa khi mở -->
+        <rect x="54" y="102" width="180" height="278" fill="#fff5e9"/>
+
+        <!-- Cột trái & cột phải -->
+        <rect x="18" y="114" width="36" height="268" fill="url(#pillarCreamGrad)" stroke="#c7b5a1" stroke-width="2"/>
+        <rect x="234" y="114" width="36" height="268" fill="url(#pillarCreamGrad)" stroke="#c7b5a1" stroke-width="2"/>
+        <rect x="12" y="106" width="48" height="14" rx="2" fill="#efe3d3" stroke="#c7b5a1" stroke-width="2"/>
+        <rect x="228" y="106" width="48" height="14" rx="2" fill="#efe3d3" stroke="#c7b5a1" stroke-width="2"/>
+        <rect x="10" y="376" width="52" height="12" fill="#7c5d4c"/>
+        <rect x="226" y="376" width="52" height="12" fill="#7c5d4c"/>
+
+        <!-- Vòm cửa sổ phía trên -->
+        <path d="M40 112 A104 94 0 0 1 248 112 L232 112 A88 78 0 0 0 56 112 Z" fill="url(#pillarCreamGrad)" stroke="#c7b5a1" stroke-width="2"/>
+        <path d="M56 112 A88 78 0 0 1 232 112 Z" fill="#4f3932" stroke="#6c4b3f" stroke-width="3"/>
+        <line x1="144" y1="34" x2="144" y2="112" stroke="#e9dccb" stroke-width="3.5"/>
+        <line x1="88" y1="56" x2="144" y2="112" stroke="#e9dccb" stroke-width="3"/>
+        <line x1="200" y1="56" x2="144" y2="112" stroke="#e9dccb" stroke-width="3"/>
+        <path d="M84 112 A60 52 0 0 1 204 112" stroke="#e9dccb" stroke-width="3" fill="none"/>
+
+        <!-- Cánh cửa nâu -->
+        <g class="door-leaf-group">
+          <rect x="54" y="112" width="180" height="268" fill="url(#brownDoorGrad)" stroke="#5b2c22" stroke-width="2.5"/>
+          <!-- Panô cửa 4 ô kiểu cổ điển -->
+          <rect x="74" y="132" width="58" height="114" rx="2" fill="#8b4738" stroke="#5b2c22" stroke-width="2"/>
+          <rect x="156" y="132" width="58" height="114" rx="2" fill="#8b4738" stroke="#5b2c22" stroke-width="2"/>
+          <rect x="74" y="264" width="58" height="94" rx="2" fill="#8b4738" stroke="#5b2c22" stroke-width="2"/>
+          <rect x="156" y="264" width="58" height="94" rx="2" fill="#8b4738" stroke="#5b2c22" stroke-width="2"/>
+          <!-- Tay nắm -->
+          <circle cx="204" cy="252" r="7" fill="#f0c969" stroke="#8a6420" stroke-width="1.5"/>
+        </g>
+      </svg>
+
+      <!-- Vòng nguyệt quế giữ nguyên -->
+      <div class="wreath" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M110 2 L110 24" stroke="#d93238" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="122" r="74" stroke="#188055" stroke-width="34" stroke-dasharray="13 7" stroke-linecap="round"/>
+          <circle cx="110" cy="122" r="72" stroke="#239b68" stroke-width="24" stroke-dasharray="15 8" stroke-linecap="round" opacity="0.88"/>
+          <g stroke-linecap="round">
+            <path d="M158 58 L178 76 L166 90 L146 72 Z" fill="#e6353a"/>
+            <path d="M164 64 L172 71 M154 74 L162 81" stroke="#fff9f2" stroke-width="5"/>
+            <path d="M188 124 L198 152 L176 160 L166 132 Z" fill="#e6353a"/>
+            <path d="M191 134 L173 141 M195 145 L177 152" stroke="#fff9f2" stroke-width="5"/>
+            <path d="M138 188 L112 198 L104 176 L130 166 Z" fill="#e6353a"/>
+            <path d="M128 191 L120 173 M117 195 L109 177" stroke="#fff9f2" stroke-width="5"/>
+            <path d="M40 144 L62 126 L76 144 L54 162 Z" fill="#e6353a"/>
+            <path d="M48 139 L61 155 M56 132 L69 148" stroke="#fff9f2" stroke-width="5"/>
+            <path d="M58 76 L80 58 L94 74 L72 92 Z" fill="#e6353a"/>
+            <path d="M66 70 L80 86 M74 64 L88 80" stroke="#fff9f2" stroke-width="5"/>
+          </g>
+          <circle cx="64" cy="112" r="9.5" fill="#e6353a"/>
+          <circle cx="152" cy="176" r="9.5" fill="#e6353a"/>
+          <circle cx="174" cy="108" r="7.5" fill="#f3c637"/>
+          <circle cx="76" cy="172" r="7" fill="#f3c637"/>
+          <circle cx="136" cy="54" r="6" fill="#f3c637"/>
+          <path d="M50 132 L52.5 137.5 L58.5 138 L54 142 L55.3 148 L50 144.8 L44.7 148 L46 142 L41.5 138 L47.5 137.5 Z" fill="#fffdf9"/>
+          <path d="M174 134 L176 138.5 L181 139 L177.2 142.3 L178.4 147.2 L174 144.5 L169.6 147.2 L170.8 142.3 L167 139 L172 138.5 Z" fill="#fffdf9"/>
+          <path d="M156 112 L144 126 A6 6 0 0 1 135 118 L142 110" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M154 114 L146 124" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
+          <path d="M88 158 L100 146 A6 6 0 0 1 108 154 L100 162" stroke="#fffdf9" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M90 156 L98 148" stroke="#e6353a" stroke-width="3" stroke-dasharray="3 3"/>
+          <g>
+            <path d="M110 56 L72 114 L94 118 L110 74 Z" fill="#c7222b"/>
+            <path d="M110 56 L148 114 L126 118 L110 74 Z" fill="#b01b23"/>
+            <path d="M106 54 C74 22 36 32 48 64 C56 84 86 74 106 60 Z" fill="#e6353a"/>
+            <path d="M114 54 C146 22 184 32 172 64 C164 84 134 74 114 60 Z" fill="#d32730"/>
+            <rect x="99" y="46" width="22" height="22" rx="7" fill="#f03f46"/>
+          </g>
+        </svg>
       </div>
     </div>
 
     <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Mở hộp quà">
-      <svg class="gift-classic-svg" viewBox="0 0 300 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="gift-classic-svg" viewBox="0 0 968 1208" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="boxRedBody" x1="0" y1="0" x2="1" y2="0.4">
-            <stop offset="0%" stop-color="#b9272b"/>
-            <stop offset="68%" stop-color="#a82125"/>
-            <stop offset="100%" stop-color="#87191d"/>
+          <linearGradient id="boxRedBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c12a33"/>
+            <stop offset="55%" stop-color="#a31f28"/>
+            <stop offset="100%" stop-color="#6e1219"/>
           </linearGradient>
-          <linearGradient id="lidRedBody" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#cc3236"/>
-            <stop offset="100%" stop-color="#9e1e22"/>
+          <linearGradient id="lidRedBody" x1="0.6" y1="0" x2="0.4" y2="1">
+            <stop offset="0%" stop-color="#d8353e"/>
+            <stop offset="55%" stop-color="#b9242e"/>
+            <stop offset="100%" stop-color="#85161f"/>
           </linearGradient>
         </defs>
 
+        <!-- Thân hộp -->
         <g class="gift-base-group">
-          <path d="M62 152 C60 152 58 154 58 156 L62 320 C62 325 66 328 71 328 L229 328 C234 328 238 325 238 320 L242 156 C242 154 240 152 238 152 Z" fill="url(#boxRedBody)"/>
-          <path d="M60 156 L240 156 L240 176 L60 176 Z" fill="#6b1115" opacity="0.35"/>
-
-          <!-- Ruy băng xanh lá dọc (đã bỏ zigzag) -->
-          <path d="M134 152 L166 152 L168 328 L132 328 Z" fill="#2c6b4d"/>
+          <path d="M80 520 H800 V1070 Q800 1096 774 1096 H106 Q80 1096 80 1070 Z" fill="url(#boxRedBody)"/>
+          <!-- Bóng đổ dưới nắp -->
+          <rect x="80" y="520" width="720" height="96" fill="#4d0a10" opacity="0.48"/>
+          <!-- Ruy băng dọc 2 tông xanh -->
+          <rect x="380" y="520" width="60" height="576" fill="#2b6248"/>
+          <rect x="440" y="520" width="60" height="576" fill="#224f3b"/>
         </g>
 
+        <!-- Nắp hộp + nơ -->
         <g class="gift-lid-group">
-          <!-- Nơ nét cọ rỗng ruột có lỗ bên trong giống ảnh mẫu -->
-          <g stroke="#2c6b4d" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <!-- Vòng nơ trái lớn có lỗ -->
-            <path d="M148 134 C118 118 76 62 104 42 C132 24 146 86 150 132" stroke-width="11"/>
-            <!-- Vòng nơ phải lớn có lỗ -->
-            <path d="M152 132 C178 96 226 68 234 96 C242 122 190 132 152 134" stroke-width="11"/>
-            <!-- Vòng nơ phụ nhỏ bên phải -->
-            <path d="M156 128 C172 90 198 76 206 94 C214 112 182 126 156 132" stroke-width="9"/>
-            <!-- Dải quàng trái ngang nắp -->
-            <path d="M146 134 C110 138 72 136 74 148 C76 158 116 146 148 136" stroke-width="9.5"/>
-            <!-- Dải quàng phải ngang nắp -->
-            <path d="M154 134 C188 136 224 136 222 146 C220 156 184 144 152 136" stroke-width="9.5"/>
-          </g>
+          <rect x="39" y="382" width="802" height="158" rx="30" fill="url(#lidRedBody)"/>
+          <rect x="380" y="400" width="120" height="140" fill="#326d51"/>
 
-          <!-- Nắp hộp đỏ -->
-          <rect x="44" y="122" width="212" height="36" rx="7" fill="url(#lidRedBody)"/>
-          <rect x="134" y="122" width="32" height="36" fill="#2c6b4d"/>
+          <!-- Nơ: 2 vòng lớn và 2 vòng nhỏ (phần lỗ để trống) -->
+          <path fill="#336c52" fill-rule="evenodd" d="
+            M390 380
+            C330 340 290 300 250 270
+            C200 225 170 180 180 135
+            C190 95 235 80 275 92
+            C345 115 405 215 428 305
+            C455 230 520 155 590 132
+            C650 115 697 140 696 188
+            C695 240 650 300 610 335
+            C680 325 750 340 755 375
+            C760 415 700 432 640 432
+            C570 434 500 425 470 420
+            C450 450 400 450 385 425
+            C330 420 230 410 185 385
+            C140 362 145 325 185 318
+            C215 312 250 318 268 325
+            C300 345 350 370 390 380 Z
+
+            M398 370
+            C398 300 340 170 280 140
+            C255 128 242 148 250 180
+            C270 260 340 330 398 370 Z
+
+            M448 374
+            C480 300 530 225 575 212
+            C605 205 612 232 595 265
+            C565 320 500 355 448 374 Z
+
+            M318 383
+            C270 355 210 342 178 348
+            C165 355 185 368 215 374
+            C250 382 290 385 318 383 Z
+
+            M558 392
+            C610 395 690 392 710 380
+            C715 368 670 372 640 376
+            C610 380 580 384 558 392 Z"/>
+          <ellipse cx="432" cy="410" rx="56" ry="42" fill="#336c52"/>
+
+          <!-- Dây ruy băng xoắn rủ xuống -->
+          <path stroke="#336c52" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"
+                d="M385 420
+                   C360 455 310 485 225 525
+                   C215 560 290 565 308 585
+                   C300 605 245 615 232 635
+                   C250 670 320 705 345 718
+                   C330 745 250 750 233 768
+                   C250 800 330 795 352 808
+                   C345 850 260 850 248 872
+                   C255 900 300 910 308 922
+                   C295 940 268 945 265 970"/>
         </g>
       </svg>
 
